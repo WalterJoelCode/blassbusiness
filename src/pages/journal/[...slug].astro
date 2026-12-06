@@ -7,7 +7,7 @@ import PostCard from '~/components/cards/PostCard.astro';
 import Button from '~/components/Button.astro';
 import siteConfig from '~/config/site';
 import { isVisible, formatDate, isoDate, absoluteUrl, withBase } from '~/lib/utils';
-import { graph, blogPostingSchema, breadcrumbSchema, personSchema } from '~/lib/jsonld';
+import { graph, blogPostingSchema, breadcrumbSchema, organizationSchema } from '~/lib/jsonld';
 
 export const getStaticPaths = (async () => {
   const posts = (await getCollection('blog'))
@@ -36,7 +36,7 @@ const d = post.data;
 const url = `${siteConfig.url}/journal/${post.id}/`;
 
 const jsonLd = graph([
-  personSchema(siteConfig),
+  organizationSchema(siteConfig),
   blogPostingSchema(siteConfig, {
     title: d.title,
     description: d.description,
@@ -60,11 +60,13 @@ const jsonLd = graph([
   description={d.description}
   image={d.image.src}
   imageAlt={d.image.alt}
+  imageWidth={d.image.width}
+  imageHeight={d.image.height}
+  imageType="image/webp"
   type="article"
   publishedTime={isoDate(d.pubDate)}
   modifiedTime={d.updatedDate ? isoDate(d.updatedDate) : undefined}
   jsonLd={jsonLd}
-  noindex
 >
   <article class="wrap phero" style="padding-bottom:var(--sec)">
     <div class="article-head rev">

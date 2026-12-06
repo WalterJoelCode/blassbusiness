@@ -5,7 +5,7 @@ import Cta from '~/components/home/Cta.astro';
 import siteConfig from '~/config/site';
 import { getCollection } from 'astro:content';
 import { isVisible } from '~/lib/utils';
-import { graph, breadcrumbSchema, personSchema } from '~/lib/jsonld';
+import { graph, breadcrumbSchema, organizationSchema } from '~/lib/jsonld';
 
 const projects = (await getCollection('projects'))
   .filter(isVisible)
@@ -15,7 +15,7 @@ const projects = (await getCollection('projects'))
 const categories = [...new Set(projects.map((p) => p.data.category))].sort();
 
 const jsonLd = graph([
-  personSchema(siteConfig),
+  organizationSchema(siteConfig),
   breadcrumbSchema([
     { name: 'Home', url: `${siteConfig.url}/` },
     { name: 'Work', url: `${siteConfig.url}/work/` },
@@ -24,14 +24,13 @@ const jsonLd = graph([
 ---
 
 <PageLayout
-  title="Work"
-  heading="Six projects, six different arguments."
-  eyebrow="Selected work"
-  intro="Each of these started as a half-finished thing somebody was quietly worried about. The case studies say what was wrong, what changed, and what I would do differently."
-  description="Selected case studies in art direction, interface design, identity and design systems."
-  crumbs={[{ label: 'Work' }]}
+  title="Ejemplos de invitaciones digitales"
+  heading="Ideas para celebrar de una forma diferente"
+  eyebrow="Inspiración"
+  intro="Explora ejemplos de experiencias digitales pensadas para compartir los detalles de tu evento de forma clara, elegante e interactiva."
+  description="Ejemplos e inspiración de invitaciones digitales interactivas para bodas, cumpleaños y eventos personalizados."
+  crumbs={[{ label: 'Ejemplos' }]}
   jsonLd={jsonLd}
-  noindex
 >
   <section class="wrap sec" style="padding-top:0" aria-labelledby="work-list-h">
     <h2 class="sr-only" id="work-list-h">All projects</h2>

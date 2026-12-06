@@ -17,6 +17,7 @@ const contact = {
   facebook: '',
   linkedin: '',
   tiktok: '',
+  github: 'https://github.com/WalterJoelCode',
   formEndpoint: '',
 };
 

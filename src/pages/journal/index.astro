@@ -5,14 +5,14 @@ import Cta from '~/components/home/Cta.astro';
 import siteConfig from '~/config/site';
 import { getCollection } from 'astro:content';
 import { isVisible } from '~/lib/utils';
-import { graph, breadcrumbSchema, personSchema } from '~/lib/jsonld';
+import { graph, breadcrumbSchema, organizationSchema } from '~/lib/jsonld';
 
 const posts = (await getCollection('blog'))
   .filter(isVisible)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 const jsonLd = graph([
-  personSchema(siteConfig),
+  organizationSchema(siteConfig),
   breadcrumbSchema([
     { name: 'Home', url: `${siteConfig.url}/` },
     { name: 'Journal', url: `${siteConfig.url}/journal/` },
@@ -21,14 +21,13 @@ const jsonLd = graph([
 ---
 
 <PageLayout
-  title="Journal"
-  heading="Things I keep having to explain."
-  eyebrow="Notebook"
-  intro="Notes on interface design, design systems and running a practice — mostly written because I had explained the same thing for the fourth time."
-  description="Notes on interface design, design systems and running an independent design practice."
-  crumbs={[{ label: 'Journal' }]}
+  title="Ideas para organizar tu evento"
+  heading="Consejos para crear una invitación memorable"
+  eyebrow="Consejos"
+  intro="Ideas útiles para elegir el estilo, la información y las interacciones de una invitación digital para tu celebración."
+  description="Consejos sobre invitaciones digitales, bodas, cumpleaños y experiencias web para eventos en Nicaragua."
+  crumbs={[{ label: 'Consejos' }]}
   jsonLd={jsonLd}
-  noindex
 >
   <section class="wrap sec" style="padding-top:0" aria-labelledby="posts-h">
     <h2 class="sr-only" id="posts-h">All articles</h2>

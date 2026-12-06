@@ -10,9 +10,15 @@ import Testimonials from '~/components/home/Testimonials.astro';
 import Faq from '~/components/home/Faq.astro';
 import Cta from '~/components/home/Cta.astro';
 import siteConfig from '~/config/site';
-import { graph, organizationSchema, websiteSchema } from '~/lib/jsonld';
+import { graph, faqPageSchema, localBusinessSchema, organizationSchema, websiteSchema } from '~/lib/jsonld';
+import { faq } from '~/data/faq';
 
-const jsonLd = graph([organizationSchema(siteConfig), websiteSchema(siteConfig)]);
+const jsonLd = graph([
+  localBusinessSchema(siteConfig),
+  organizationSchema(siteConfig),
+  websiteSchema(siteConfig),
+  faqPageSchema(faq),
+]);
 ---
 
 <BaseLayout

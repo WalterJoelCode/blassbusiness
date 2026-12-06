@@ -4,8 +4,9 @@ import siteConfig from '~/config/site';
 import { withBase } from '~/lib/utils';
 
 const year = new Date().getFullYear();
-const developerName = 'Walter Joel';
 const developerLinkedIn = siteConfig.contact.linkedin.trim();
+const developerGithub = siteConfig.contact.github.trim();
+const developerGithubName = 'WalterJoelCode';
 ---
 
 <footer class="ftr">
@@ -23,7 +24,12 @@ const developerLinkedIn = siteConfig.contact.linkedin.trim();
       </a>
     </div>
     <p class="ftr-credit">
-      Desarrollado por {developerName}
+      Desarrollado por
+      {developerGithub && (
+        <a href={developerGithub} rel="noopener noreferrer" target="_blank" aria-label={`GitHub de ${developerGithubName}`}>
+          <Icon name="github" class="ic-xs" /> {developerGithubName}
+        </a>
+      )}
       {developerLinkedIn && (
         <a href={developerLinkedIn} rel="noopener noreferrer" target="_blank">
           <Icon name="linkedin" class="ic-xs" /> LinkedIn

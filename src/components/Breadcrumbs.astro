@@ -1,4 +1,6 @@
 ---
+import { withBase } from '~/lib/utils';
+
 interface Crumb {
   label: string;
   href?: string;
@@ -13,11 +15,11 @@ const { items } = Astro.props;
 
 <nav aria-label="Ruta de navegación">
   <ol class="crumbs">
-    <li><a href="/">Inicio</a></li>
+    <li><a href={withBase('/')}>Inicio</a></li>
     {
       items.map((item, i) =>
         item.href && i < items.length - 1 ? (
-          <li><a href={item.href}>{item.label}</a></li>
+          <li><a href={withBase(item.href)}>{item.label}</a></li>
         ) : (
           <li><span aria-current="page">{item.label}</span></li>
         )
