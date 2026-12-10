@@ -22,7 +22,7 @@ export function organizationSchema(site: SiteConfig): Json {
     alternateName: site.author,
     url: baseUrl,
     logo: { '@type': 'ImageObject', url: logo, width: site.logo.header.width, height: site.logo.header.height },
-    image: new URL(`${import.meta.env.BASE_URL}og-default.png`, baseUrl).href,
+    image: new URL(`${import.meta.env.BASE_URL}${site.ogImage.replace(/^\//, '')}`, baseUrl).href,
     description: site.description,
     address: { '@type': 'PostalAddress', addressCountry: business.countryCode },
     ...(site.contact.email ? { email: `mailto:${site.contact.email}` } : {}),

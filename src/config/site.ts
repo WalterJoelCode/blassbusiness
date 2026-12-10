@@ -27,7 +27,7 @@ export const siteConfig: SiteConfig = {
   title: `${business.brand} — ${business.role}`,
   description: business.description,
   url: new URL(import.meta.env.BASE_URL, import.meta.env.SITE ?? 'https://blassbusiness.com').toString().replace(/\/$/, ''),
-  ogImage: '/og-default.png',
+  ogImage: '/og-valbas.png',
   locale: business.locale,
   themeColor: '#b02a29',
 

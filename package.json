@@ -30,6 +30,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
+    "generate:og": "node scripts/generate-og-card.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "sync": "astro sync",
