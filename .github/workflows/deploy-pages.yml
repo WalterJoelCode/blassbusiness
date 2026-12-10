@@ -37,8 +37,11 @@ jobs:
       - name: Compilar el sitio
         run: npm run build
         env:
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
-          PUBLIC_BASE_URL: ${{ steps.pages.outputs.base_path }}
+          # The custom domain is the canonical production origin. Keeping the
+          # base empty prevents GitHub Pages' repository URL from leaking into
+          # canonical tags, sitemap URLs and robots.txt.
+          SITE_URL: https://grupovalbas.com
+          PUBLIC_BASE_URL: ''
 
       - name: Subir el sitio compilado
         uses: actions/upload-pages-artifact@v3
