@@ -8,7 +8,7 @@ import Button from '~/components/Button.astro';
 import Cta from '~/components/home/Cta.astro';
 import siteConfig from '~/config/site';
 import { isVisible } from '~/lib/utils';
-import { graph, breadcrumbSchema, personSchema } from '~/lib/jsonld';
+import { graph, breadcrumbSchema, organizationSchema, serviceSchema } from '~/lib/jsonld';
 
 export const getStaticPaths = (async () => {
   const services = (await getCollection('services'))
@@ -31,7 +31,12 @@ const { Content } = await render(service);
 const d = service.data;
 
 const jsonLd = graph([
-  personSchema(siteConfig),
+  organizationSchema(siteConfig),
+  serviceSchema(siteConfig, {
+    name: d.title,
+    description: d.description,
+    url: `${siteConfig.url}/services/${service.id}/`,
+  }),
   breadcrumbSchema([
     { name: 'Home', url: `${siteConfig.url}/` },
     { name: 'Services', url: `${siteConfig.url}/services/` },
@@ -40,7 +45,7 @@ const jsonLd = graph([
 ]);
 ---
 
-<BaseLayout title={d.title} description={d.description} jsonLd={jsonLd} noindex>
+<BaseLayout title={d.title} description={d.description} jsonLd={jsonLd}>
   <article>
     <section class="wrap phero">
       <div class="phero-in rev">

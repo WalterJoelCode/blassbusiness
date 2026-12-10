@@ -1340,12 +1340,14 @@ body.invitation-modal-open { overflow: hidden; }
 .ftr-brand img { height: 34px; width: auto; filter: brightness(0) invert(1); }
 .ftr-credit {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
   gap: 7px;
   margin: 0;
   font-size: 13px;
   color: rgba(247, 248, 246, 0.68);
 }
+.ftr-credit-line { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 .ftr-credit a {
   display: inline-flex;
   align-items: center;

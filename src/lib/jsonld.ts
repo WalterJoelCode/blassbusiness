@@ -31,6 +31,38 @@ export function organizationSchema(site: SiteConfig): Json {
   };
 }
 
+/** Local entity schema using only verified business data from siteConfig. */
+export function localBusinessSchema(site: SiteConfig): Json {
+  const base = organizationSchema(site);
+
+  return {
+    ...base,
+    '@type': 'LocalBusiness',
+    '@id': `${site.url}/#local-business`,
+    areaServed: {
+      '@type': 'Country',
+      name: business.location,
+    },
+    ...(site.contact.email ? { email: `mailto:${site.contact.email}` } : {}),
+    ...(site.contact.phone ? { telephone: site.contact.phone } : {}),
+  };
+}
+
+export function serviceSchema(
+  site: SiteConfig,
+  service: { name: string; description: string; url: string; image?: string }
+): Json {
+  return {
+    '@type': 'Service',
+    name: service.name,
+    description: service.description,
+    url: service.url,
+    provider: { '@id': `${site.url}/#organization` },
+    areaServed: { '@type': 'Country', name: business.location },
+    ...(service.image ? { image: service.image } : {}),
+  };
+}
+
 /** @deprecated Use organizationSchema for all new Valbas pages. */
 export const personSchema = organizationSchema;
 
@@ -83,6 +115,17 @@ export function breadcrumbSchema(items: { name: string; url: string }[]): Json {
       position: i + 1,
       name: item.name,
       item: item.url,
+    })),
+  };
+}
+
+export function faqPageSchema(items: { question: string; answer: string }[]): Json {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
     })),
   };
 }

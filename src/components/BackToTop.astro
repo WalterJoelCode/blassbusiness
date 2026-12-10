@@ -2,6 +2,15 @@
 import Icon from './Icon.astro';
 ---
 
-<a class="totop" id="totop" href="#top" aria-label="Volver arriba">
+<button class="totop" id="totop" type="button" aria-label="Volver arriba">
   <Icon name="up" />
-</a>
+</button>
+
+<script>
+  const backToTop = document.getElementById('totop');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  backToTop?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+</script>

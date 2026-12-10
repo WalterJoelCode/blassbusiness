@@ -19,9 +19,9 @@ export const statsHeading = {
  */
 export const reel = {
   image: '/images/reel-poster.webp',
-  alt: 'Two people reviewing notes and sketches at a studio table',
+  alt: 'Personas revisando ideas y bocetos para una invitación digital',
   width: 1000,
   height: 625,
   embedUrl: '',
-  label: 'Play the studio reel',
+  label: 'Reproducir el video de Valbas',
 };

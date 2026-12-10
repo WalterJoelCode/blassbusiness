@@ -19,6 +19,7 @@ export type IconName =
   | 'dribbble'
   | 'facebook'
   | 'flag'
+  | 'github'
   | 'grid'
   | 'instagram'
   | 'layers'
@@ -106,6 +107,7 @@ export interface SiteConfig {
     facebook: string;
     linkedin: string;
     tiktok: string;
+    github: string;
   };
   social: SocialLink[];
   /** Footer blurb. */

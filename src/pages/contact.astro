@@ -4,10 +4,10 @@ import ContactForm from '~/components/ContactForm.astro';
 import Icon from '~/components/Icon.astro';
 import Faq from '~/components/home/Faq.astro';
 import siteConfig from '~/config/site';
-import { graph, personSchema, breadcrumbSchema } from '~/lib/jsonld';
+import { graph, localBusinessSchema, breadcrumbSchema } from '~/lib/jsonld';
 
 const jsonLd = graph([
-  personSchema(siteConfig),
+  localBusinessSchema(siteConfig),
   breadcrumbSchema([
     { name: 'Home', url: `${siteConfig.url}/` },
     { name: 'Contact', url: `${siteConfig.url}/contact/` },
@@ -16,19 +16,18 @@ const jsonLd = graph([
 ---
 
 <PageLayout
-  title="Contact"
-  heading="Tell me what deserves doing properly."
-  eyebrow="Contact"
-  intro="What is broken, who it is breaking for, and what happens if it stays that way. That is enough to come back with a scope and a number."
-  description={`Get in touch with ${siteConfig.author} about art direction, interface design, design systems or a one-week review.`}
-  crumbs={[{ label: 'Contact' }]}
+  title="Contacto | Invitaciones digitales en Nicaragua"
+  heading="Cuéntanos cómo quieres celebrar"
+  eyebrow="Contacto"
+  intro="Comparte la fecha, el tipo de evento y la idea que tienes. Te orientamos para crear una invitación digital a tu medida."
+  description="Solicita información sobre invitaciones digitales, invitaciones web para bodas, cumpleaños y eventos personalizados en Nicaragua."
+  crumbs={[{ label: 'Contacto' }]}
   jsonLd={jsonLd}
-  noindex
 >
   <section class="wrap sec" style="padding-top:0" aria-labelledby="form-h">
     <div class="contact-grid">
       <div class="rev">
-        <h2 class="d3" id="form-h" style="margin-bottom:24px">Send the brief</h2>
+        <h2 class="d3" id="form-h" style="margin-bottom:24px">Cuéntanos sobre tu evento</h2>
         <ContactForm />
       </div>
 
