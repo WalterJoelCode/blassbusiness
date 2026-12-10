@@ -7,6 +7,7 @@ const year = new Date().getFullYear();
 const developerLinkedIn = siteConfig.contact.linkedin.trim();
 const developerGithub = siteConfig.contact.github.trim();
 const developerGithubName = 'WalterJoelCode';
+const contactEmail = siteConfig.contact.email.trim();
 ---
 
 <footer class="ftr">
@@ -24,22 +25,31 @@ const developerGithubName = 'WalterJoelCode';
       </a>
     </div>
     <p class="ftr-credit">
-      Desarrollado por
-      {developerGithub && (
-        <a href={developerGithub} rel="noopener noreferrer" target="_blank" aria-label={`GitHub de ${developerGithubName}`}>
-          <Icon name="github" class="ic-xs" /> {developerGithubName}
-        </a>
-      )}
-      {developerLinkedIn && (
-        <a href={developerLinkedIn} rel="noopener noreferrer" target="_blank">
-          <Icon name="linkedin" class="ic-xs" /> LinkedIn
-        </a>
+      <span class="ftr-credit-line">
+        Desarrollado por
+        {developerGithub && (
+          <a href={developerGithub} rel="noopener noreferrer" target="_blank" aria-label={`GitHub de ${developerGithubName}`}>
+            <Icon name="github" class="ic-xs" /> {developerGithubName}
+          </a>
+        )}
+        {developerLinkedIn && (
+          <a href={developerLinkedIn} rel="noopener noreferrer" target="_blank">
+            <Icon name="linkedin" class="ic-xs" /> LinkedIn
+          </a>
+        )}
+      </span>
+      {contactEmail && (
+        <span class="ftr-credit-line">
+          <a href={`mailto:${contactEmail}`} aria-label={`Enviar correo a ${contactEmail}`}>
+            <Icon name="mail" class="ic-xs" /> {contactEmail}
+          </a>
+        </span>
       )}
     </p>
   </div>
 
   <div class="wrap ftr-bot">
     <p>&copy; {year} {siteConfig.copyrightHolder}</p>
-    <p>Sitio web de {siteConfig.copyrightHolder}</p>
+    <p>Una marca de Grupo Valbas</p>
   </div>
 </footer>

@@ -175,6 +175,10 @@
   transform: translateY(12px);
   transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
   box-shadow: 0 16px 34px -20px rgba(0, 0, 0, 0.9);
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
 }
 .totop.on { opacity: 1; pointer-events: auto; transform: none; }
 

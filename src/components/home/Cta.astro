@@ -22,10 +22,6 @@ const { id = 'cta' } = Astro.props;
 
     <div class="cta-actions">
       <Button href={siteConfig.contact.whatsapp || '#contact'} variant="ink" icon="phone">{cta.primaryLabel}</Button>
-      <a class="btn btn-outline-ink" href={siteConfig.contact.whatsapp || '#contact'}>
-        <span>WhatsApp</span>
-        <i><Icon name="phone" class="ic-sm" /></i>
-      </a>
       <a class="btn btn-outline-ink" href={siteConfig.contact.instagram || '#contact'}>
         <span>Instagram</span>
         <i><Icon name="instagram" class="ic-sm" /></i>

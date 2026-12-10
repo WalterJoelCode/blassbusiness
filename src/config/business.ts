@@ -5,14 +5,14 @@
  * footer, SEO y datos estructurados toman la información desde aquí.
  */
 const contact = {
-  email: '',
-  phone: '',
+  email: 'contacto@grupovalbas.com',
+  phone: '81790110',
   /** Número en formato internacional para enlaces tel:, por ejemplo +505... */
-  phoneHref: '',
-  /** URL completa de WhatsApp, por ejemplo https://wa.me/505... */
-  whatsapp: '',
+  phoneHref: '+50581790110',
+  /** URL completa de WhatsApp, generada con el teléfono comercial. */
+  whatsapp: 'https://wa.me/50581790110',
   /** URL completa del perfil de Instagram. */
-  instagram: '',
+  instagram: 'https://www.instagram.com/valbasdesigns/',
   /** URLs opcionales de otras redes. */
   facebook: '',
   linkedin: '',
