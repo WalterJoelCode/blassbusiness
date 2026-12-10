@@ -9,7 +9,7 @@ import sitemap from '@astrojs/sitemap';
  * before deploying — it is used for canonical URLs, Open Graph tags, the
  * sitemap, the RSS feed and robots.txt.
  */
-const DEFAULT_SITE = 'https://blassbusiness.com';
+const DEFAULT_SITE = 'https://grupovalbas.com';
 const GITHUB_PAGES_BASE = '/blassbusiness';
 const base = process.env.PUBLIC_BASE_URL ?? (
   process.env.GITHUB_ACTIONS === 'true' ? GITHUB_PAGES_BASE : ''
