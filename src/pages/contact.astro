@@ -1,62 +1,62 @@
 ---
 import PageLayout from '~/layouts/PageLayout.astro';
-import ContactForm from '~/components/ContactForm.astro';
+import Button from '~/components/Button.astro';
 import Icon from '~/components/Icon.astro';
-import Faq from '~/components/home/Faq.astro';
 import siteConfig from '~/config/site';
 import { graph, localBusinessSchema, breadcrumbSchema } from '~/lib/jsonld';
 
 const jsonLd = graph([
   localBusinessSchema(siteConfig),
   breadcrumbSchema([
-    { name: 'Home', url: `${siteConfig.url}/` },
-    { name: 'Contact', url: `${siteConfig.url}/contact/` },
+    { name: 'Inicio', url: `${siteConfig.url}/` },
+    { name: 'Contacto', url: `${siteConfig.url}/contact/` },
   ]),
 ]);
 ---
 
 <PageLayout
-  title="Contacto | Invitaciones digitales en Nicaragua"
-  heading="Cuéntanos cómo quieres celebrar"
+  title="Contacto"
+  heading="Cuéntanos tu idea"
   eyebrow="Contacto"
-  intro="Comparte la fecha, el tipo de evento y la idea que tienes. Te orientamos para crear una invitación digital a tu medida."
-  description="Solicita información sobre invitaciones digitales, invitaciones web para bodas, cumpleaños y eventos personalizados en Nicaragua."
+  intro="Escríbenos para conversar sobre Design o sobre Grupo Valbas."
+  description="Contacta con Grupo Valbas por WhatsApp, correo o teléfono."
   crumbs={[{ label: 'Contacto' }]}
   jsonLd={jsonLd}
 >
-  <section class="wrap sec" style="padding-top:0" aria-labelledby="form-h">
+  <section class="wrap sec" style="padding-top:0" aria-labelledby="contact-h">
     <div class="contact-grid">
       <div class="rev">
-        <h2 class="d3" id="form-h" style="margin-bottom:24px">Cuéntanos sobre tu evento</h2>
-        <ContactForm />
+        <h2 class="d3" id="contact-h" style="margin-bottom:24px">Hablemos de tu proyecto</h2>
+        <p class="lead">Cuéntanos qué tienes en mente y te responderemos por el canal que prefieras.</p>
+        <Button href={siteConfig.contact.whatsapp} variant="ink" icon="phone">Escribir por WhatsApp</Button>
       </div>
 
       <div class="contact-aside rev rev-d1">
         <a class="contact-card" href={`mailto:${siteConfig.contact.email}`}>
           <i><Icon name="mail" /></i>
           <div>
-            <b>Email</b>
+            <b>Correo electrónico</b>
             <span>{siteConfig.contact.email}</span>
           </div>
         </a>
         <a class="contact-card" href={`tel:${siteConfig.contact.phoneHref}`}>
           <i><Icon name="phone" /></i>
           <div>
-            <b>Phone</b>
+            <b>Teléfono</b>
             <span>{siteConfig.contact.phone}</span>
           </div>
         </a>
         <div class="contact-card">
           <i><Icon name="pin" /></i>
           <div>
-            <b>Where</b>
+            <b>Ubicación</b>
             <span>{siteConfig.contact.location}</span>
           </div>
         </div>
         <div class="contact-card">
           <i><Icon name="spark" /></i>
           <div>
-            <b>Availability</b>
+            <b>Sobre nosotros</b>
             <span>{siteConfig.contact.availability}</span>
           </div>
         </div>
@@ -64,5 +64,4 @@ const jsonLd = graph([
     </div>
   </section>
 
-  <Faq />
 </PageLayout>

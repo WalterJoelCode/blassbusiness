@@ -1,27 +1,14 @@
 {
-  "name": "swp-freelancer-portfolio",
+  "name": "valbas-site",
   "version": "1.0.0",
-  "private": false,
+  "private": true,
   "type": "module",
-  "description": "SWP Freelancer Portfolio \u2014 a fast, accessible Astro portfolio theme for freelance art directors, designers and small studios.",
+  "description": "Sitio de Valbas para invitaciones digitales interactivas.",
   "license": "MIT",
-  "homepage": "https://github.com/Scintillaweb/swp-freelancer-portfolio#readme",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Scintillaweb/swp-freelancer-portfolio.git"
-  },
-  "bugs": {
-    "url": "https://github.com/Scintillaweb/swp-freelancer-portfolio/issues"
-  },
   "keywords": [
     "astro",
-    "astro-theme",
-    "astro-template",
-    "portfolio",
-    "freelance",
-    "designer",
-    "blog",
-    "withastro"
+    "valbas",
+    "invitaciones-digitales"
   ],
   "engines": {
     "node": ">=22.12.0"
@@ -37,7 +24,6 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",
     "astro": "^7.3.3",
     "gsap": "^3.15.1"

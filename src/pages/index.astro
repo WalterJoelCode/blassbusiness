@@ -1,39 +1,89 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import Hero from '~/components/home/Hero.astro';
+import Button from '~/components/Button.astro';
 import TrustedStrip from '~/components/home/TrustedStrip.astro';
-import Collaborate from '~/components/home/Collaborate.astro';
-import StatsBand from '~/components/home/StatsBand.astro';
-import Toolkit from '~/components/home/Toolkit.astro';
-import Work from '~/components/home/Work.astro';
-import Testimonials from '~/components/home/Testimonials.astro';
-import Faq from '~/components/home/Faq.astro';
-import Cta from '~/components/home/Cta.astro';
+import HeroStack from '~/components/home/HeroStack.astro';
 import siteConfig from '~/config/site';
-import { graph, faqPageSchema, localBusinessSchema, organizationSchema, websiteSchema } from '~/lib/jsonld';
-import { faq } from '~/data/faq';
+import { withBase } from '~/lib/utils';
+import { graph, organizationSchema, websiteSchema } from '~/lib/jsonld';
 
-const jsonLd = graph([
-  localBusinessSchema(siteConfig),
-  organizationSchema(siteConfig),
-  websiteSchema(siteConfig),
-  faqPageSchema(faq),
-]);
+const areas = [
+  { label: 'ValBas Designs', description: 'Transformamos ideas en diseños que conectan.', href: '/about/#designs' },
+  { label: 'ValBas Experiencias', description: 'Creamos momentos que brillan.', href: '/about/#experiencias' },
+  { label: 'ValBas Soluciones', description: 'Conectamos necesidades con soluciones.', href: '/about/#soluciones' },
+];
+
+const jsonLd = graph([organizationSchema(siteConfig), websiteSchema(siteConfig)]);
 ---
 
-<BaseLayout
-  title={siteConfig.title}
-  description={siteConfig.description}
-  appendSiteName={false}
-  jsonLd={jsonLd}
->
-  <Hero />
+<BaseLayout title="Grupo Valbas | Diseño, experiencias y soluciones" description={siteConfig.description} jsonLd={jsonLd}>
+  <section class="wrap sec brand-home-hero" aria-labelledby="brand-home-title">
+    <div class="home-hero-copy">
+      <h1 class="d1 rev" id="brand-home-title">Creamos experiencias,<br /><em>conectamos soluciones.</em></h1>
+      <p class="lead rev">Somos tu aliado para ofrecer experiencias innovadoras, creativas y de calidad para tus necesidades.</p>
+      <div class="brand-home-actions rev">
+        <Button href={withBase('/designs/')} variant="lime">Conoce Design</Button>
+        <Button href={withBase('/about/')} variant="outline">Sobre nosotros</Button>
+      </div>
+    </div>
+    <HeroStack />
+  </section>
+
   <TrustedStrip />
-  <Collaborate />
-  <StatsBand />
-  <Toolkit />
-  <Work />
-  <Testimonials />
-  <Faq />
-  <Cta id="contact" />
+
+  <section class="wrap sec brand-areas" aria-labelledby="brand-areas-title">
+    <div class="brand-areas-heading rev">
+      <div><p class="eyebrow">Nuestras áreas</p><h2 class="d2" id="brand-areas-title">Explora Grupo Valbas</h2></div>
+      <div class="areas-controls" hidden aria-label="Navegación de áreas">
+        <button type="button" data-area-direction="-1" aria-label="Área anterior"><span aria-hidden="true">&#8592;</span></button>
+        <button type="button" data-area-direction="1" aria-label="Área siguiente"><span aria-hidden="true">&#8594;</span></button>
+      </div>
+    </div>
+    <div class="brand-areas-grid" id="areas-carousel" tabindex="0" role="region" aria-label="Áreas de Grupo ValBas; desplaza horizontalmente para explorar">
+      {areas.map((area) => (
+        <a class="brand-area-card" href={withBase(area.href)}>
+          <span class="area-skeleton" aria-hidden="true"></span>
+          <span class="area-card-copy">
+            <strong>{area.label}</strong>
+            <span class="brand-area-description">{area.description}</span>
+            <span class="brand-area-link">Leer más <span aria-hidden="true">+</span></span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap sec-tight" aria-labelledby="brand-contact-title">
+    <div class="cta rev brand-contact">
+      <p class="eyebrow">Conversemos</p>
+      <h2 class="d2" id="brand-contact-title">Cuéntanos qué tienes en mente.</h2>
+      <p>Estamos listos para escuchar tu idea.</p>
+      <Button href={withBase('/contact/')} variant="ink" icon="phone">Contacto</Button>
+    </div>
+  </section>
 </BaseLayout>
+
+<script>
+  const areaTrack = document.getElementById('areas-carousel');
+  const areaControls = document.querySelector<HTMLElement>('.areas-controls');
+  const previous = areaControls?.querySelector<HTMLButtonElement>('[data-area-direction="-1"]');
+  const next = areaControls?.querySelector<HTMLButtonElement>('[data-area-direction="1"]');
+  if (areaTrack && areaControls && previous && next) {
+    const update = () => {
+      const max = areaTrack.scrollWidth - areaTrack.clientWidth;
+      areaControls.hidden = max <= 1;
+      previous.disabled = areaTrack.scrollLeft <= 1;
+      next.disabled = areaTrack.scrollLeft >= max - 1;
+    };
+    areaControls.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-area-direction]');
+      const card = areaTrack.querySelector<HTMLElement>('.brand-area-card');
+      if (!button || !card) return;
+      const gap = parseFloat(getComputedStyle(areaTrack).columnGap) || 0;
+      areaTrack.scrollBy({ left: Number(button.dataset.areaDirection) * (card.offsetWidth + gap), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    });
+    areaTrack.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(areaTrack);
+    update();
+  }
+</script>

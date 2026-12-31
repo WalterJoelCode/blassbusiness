@@ -1,0 +1,17 @@
+---
+interface Props { area: string }
+const { area } = Astro.props;
+---
+
+<section class="wrap sec loading-area" aria-label={`Contenido de ${area} en preparación`}>
+  <h1 class="sr-only">{area}</h1>
+  <div class="loading-grid" aria-hidden="true">
+    {[1, 2, 3].map(() => (
+      <div class="loading-card">
+        <span class="loading-block loading-image"></span>
+        <span class="loading-block loading-line"></span>
+        <span class="loading-block loading-line short"></span>
+      </div>
+    ))}
+  </div>
+</section>

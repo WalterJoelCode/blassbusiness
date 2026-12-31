@@ -1,55 +1,70 @@
 ---
 import Icon from './Icon.astro';
 import siteConfig from '~/config/site';
+import { primaryNav } from '~/data/navigation';
 import { withBase } from '~/lib/utils';
 
 const year = new Date().getFullYear();
-const developerLinkedIn = siteConfig.contact.linkedin.trim();
-const developerGithub = siteConfig.contact.github.trim();
 const developerGithubName = 'WalterJoelCode';
-const contactEmail = siteConfig.contact.email.trim();
 ---
 
 <footer class="ftr">
   <div class="wrap ftr-in">
-    <div class="ftr-brand-wrap">
-      <a class="ftr-brand" href={withBase('/')}>
+    <div class="ftr-column ftr-identity">
+      <a class="ftr-brand" href={withBase('/')} aria-label="Grupo Valbas — inicio">
         <img
           src={withBase(siteConfig.logo.footer.src)}
-          alt={`${siteConfig.name} — home`}
+          alt="Grupo Valbas"
           width={siteConfig.logo.footer.width}
           height={siteConfig.logo.footer.height}
           loading="lazy"
           decoding="async"
         />
       </a>
+      <p class="ftr-about">{siteConfig.about}</p>
     </div>
-    <p class="ftr-credit">
-      <span class="ftr-credit-line">
-        Desarrollado por
-        {developerGithub && (
-          <a href={developerGithub} rel="noopener noreferrer" target="_blank" aria-label={`GitHub de ${developerGithubName}`}>
-            <Icon name="github" class="ic-xs" /> {developerGithubName}
+
+    <nav class="ftr-column" aria-label="Enlaces rápidos">
+      <h2>Enlaces rápidos</h2>
+      <ul class="ftr-links">
+        {primaryNav.map((item) => <li><a href={withBase(item.href)}>{item.label}</a></li>)}
+        <li><a href={withBase('/contact/')}>Contacto</a></li>
+      </ul>
+    </nav>
+
+    <div class="ftr-column">
+      <h2>Contacto</h2>
+      <p class="ftr-cbox"><Icon name="mail" /><a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a></p>
+      <p class="ftr-cbox"><Icon name="phone" /><a href={`tel:${siteConfig.contact.phoneHref}`}>{siteConfig.contact.phone}</a></p>
+      <p class="ftr-cbox"><Icon name="pin" /><span>{siteConfig.contact.location}</span></p>
+    </div>
+
+    <div class="ftr-column">
+      <h2>Síguenos</h2>
+      <div class="ftr-soc" aria-label="Redes sociales">
+        {siteConfig.social.map((item) => (
+          <a href={item.href} target="_blank" rel="noopener noreferrer" aria-label={item.label} title={item.label}>
+            <Icon name={item.icon} />
           </a>
-        )}
-        {developerLinkedIn && (
-          <a href={developerLinkedIn} rel="noopener noreferrer" target="_blank">
-            <Icon name="linkedin" class="ic-xs" /> LinkedIn
-          </a>
-        )}
-      </span>
-      {contactEmail && (
-        <span class="ftr-credit-line">
-          <a href={`mailto:${contactEmail}`} aria-label={`Enviar correo a ${contactEmail}`}>
-            <Icon name="mail" class="ic-xs" /> {contactEmail}
-          </a>
-        </span>
-      )}
-    </p>
+        ))}
+        <a href={siteConfig.contact.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+          <Icon name="phone" />
+        </a>
+      </div>
+    </div>
   </div>
 
   <div class="wrap ftr-bot">
-    <p>&copy; {year} {siteConfig.copyrightHolder}</p>
-    <p>Una marca de Grupo Valbas</p>
+    <p>&copy; {year} {siteConfig.copyrightHolder}. Todos los derechos reservados.</p>
+    <nav aria-label="Información legal">
+      <a href={withBase('/privacy/')}>Privacidad</a>
+      <a href={withBase('/terms/')}>Términos</a>
+    </nav>
+    <p class="ftr-developer">
+      Desarrollado por
+      <a href={siteConfig.contact.github} target="_blank" rel="noopener noreferrer" aria-label={`GitHub de ${developerGithubName}`}>
+        <Icon name="github" class="ic-xs" /> {developerGithubName}
+      </a>
+    </p>
   </div>
 </footer>

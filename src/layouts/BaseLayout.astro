@@ -39,13 +39,9 @@ const { bodyClass, ...seo } = Astro.props;
     <meta name="author" content={siteConfig.author} />
 
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
-    <link rel="mask-icon" href={withBase('/favicon.svg')} color="#113047" />
+    <link rel="mask-icon" href={withBase('/favicon.svg')} color="#00377b" />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     <link rel="manifest" href={withBase('/site.webmanifest')} />
-
-    <!-- Self-hosted fonts: preload only the subsets most visitors need. -->
-    <link rel="preload" href={withBase('/fonts/space-grotesk-latin.woff2')} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={withBase('/fonts/inter-tight-latin.woff2')} as="font" type="font/woff2" crossorigin />
 
     <!-- Marks the document as scripted before first paint, so progressive
          enhancements (scroll reveal, the nav drawer) never flash. -->

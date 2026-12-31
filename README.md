@@ -1,8 +1,8 @@
-# BlassDesigns
+# Grupo Valbas
 
-Sitio web de **BlassDesigns**, iniciativa de Blass Business para crear invitaciones digitales personalizadas e interactivas. El proyecto está desarrollado con Astro y se publica como sitio estático en GitHub Pages.
+Sitio de **Grupo Valbas**. La página Design presenta invitaciones digitales personalizadas e interactivas; Experiencias y Soluciones están en preparación. Está desarrollado con Astro y se publica como sitio estático en GitHub Pages.
 
-## Desarrollo local
+## Desarrollo
 
 Requiere Node.js 22 o superior.
 
@@ -11,38 +11,24 @@ npm ci
 npm run dev
 ```
 
-Para generar la versión de producción:
+Para crear la versión de producción:
 
 ```bash
+npm run check
 npm run build
 ```
 
-El resultado se crea en `dist/`. El despliegue en GitHub Pages se realiza mediante [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) al enviar cambios a la rama `main`.
+El resultado se crea en `dist/`. El despliegue en GitHub Pages se realiza mediante [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) al enviar cambios a `main`.
 
-## Estructura relevante
+## Estructura
 
-- `src/pages/index.astro`: página principal.
+- `src/pages/`: inicio, Design, Experiencias, Soluciones, información de Grupo Valbas, contacto, páginas legales y 404.
 - `src/data/`: textos, preguntas, tipos de invitación y proceso.
-- `src/styles/`: identidad visual, componentes, secciones y diseño adaptable.
-- `src/config/site.ts`: datos de marca, enlaces y configuración SEO.
-- `visual.design`: guía de identidad gráfica del proyecto.
+- `src/styles/`: identidad visual y diseño adaptable.
+- `src/config/business.ts`: datos de marca y contacto.
+- `src/config/site.ts`: configuración SEO.
+- `visual.design`: guía de identidad gráfica.
 
-## Derechos de autor y uso de marca
+## Derechos y licencias
 
-Copyright © 2026 Blass Business / BlassDesigns. Todos los derechos reservados sobre la identidad y los materiales de la marca, salvo donde se indique expresamente lo contrario.
-
-La denominación **Blass Business**, **BlassDesigns**, sus logotipos, identidad visual, textos comerciales, diseños de invitaciones, composiciones, recursos gráficos y contenido de este sitio no pueden copiarse, reproducirse, modificarse, distribuirse ni utilizarse con fines comerciales o publicitarios sin autorización previa y escrita de Blass Business.
-
-Las invitaciones, piezas gráficas y sitios hechos para clientes se rigen por el alcance y las condiciones acordadas para cada encargo. La cesión de archivos editables, entregables fuente, licencias de uso o derechos adicionales solo procede cuando conste expresamente en ese acuerdo.
-
-Las fotografías, tipografías, iconos, bibliotecas u otros recursos de terceros conservan las licencias y derechos de sus respectivos titulares. Quien aporte material para un encargo declara contar con los permisos necesarios para su uso.
-
-## Código del sitio
-
-La base técnica de este repositorio deriva de **SWP Freelancer Portfolio**. El código distribuido en este repositorio se mantiene bajo la licencia [MIT](LICENSE), que aplica únicamente al software y no concede derechos sobre las marcas, logotipos, diseños personalizados ni contenidos de Blass Business / BlassDesigns descritos arriba.
-
-Al reutilizar el código, sustituye la identidad de marca y verifica las licencias de cualquier recurso que añadas.
-
-## Contacto técnico
-
-Sitio web desarrollado por [WalterJoelCode](mailto:waltercastil2019@outlook.com).
+La identidad y los contenidos de Grupo Valbas pertenecen a su titular. La base técnica deriva de **SWP Freelancer Portfolio** y conserva su licencia [MIT](LICENSE) para el software. Consulta [CREDITS.md](CREDITS.md) para las licencias de fuentes e iconos.

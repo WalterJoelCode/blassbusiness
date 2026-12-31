@@ -1,0 +1,53 @@
+---
+import PageLayout from '~/layouts/PageLayout.astro';
+import Icon from '~/components/Icon.astro';
+import Button from '~/components/Button.astro';
+import siteConfig from '~/config/site';
+import { generalFaq } from '~/data/general-faq';
+import { withBase } from '~/lib/utils';
+import { graph, organizationSchema, breadcrumbSchema, faqPageSchema } from '~/lib/jsonld';
+
+const jsonLd = graph([
+  organizationSchema(siteConfig),
+  breadcrumbSchema([
+    { name: 'Inicio', url: `${siteConfig.url}/` },
+    { name: 'Preguntas', url: `${siteConfig.url}/preguntas/` },
+  ]),
+  faqPageSchema(generalFaq),
+]);
+---
+
+<PageLayout
+  title="Preguntas frecuentes"
+  showHeader={false}
+  description="Respuestas a preguntas frecuentes sobre Grupo ValBas, sus áreas y servicios."
+  jsonLd={jsonLd}
+>
+  <section class="wrap sec general-faq-section" aria-label="Preguntas frecuentes sobre Grupo ValBas">
+    <div class="faq-grid">
+      <div class="rev">
+
+        <p class="eyebrow">Estamos para ayudarte</p>
+        <h1 class="d2 about-h">Conoce Grupo ValBas.</h1>
+        <div class="faq-aside">
+          <h2>¿Tienes otra pregunta?</h2>
+          <p>Cuéntanos qué necesitas y te ayudaremos a encontrar la mejor solución.</p>
+          <Button href={withBase('/contact/')} variant="ink" icon="phone">Contacto</Button>
+        </div>
+      </div>
+      <div class="faq-list rev rev-d1">
+        {generalFaq.map((item, i) => (
+          <details class="faq-item" name="general-faq" open={i === 0}>
+            <summary class="faq-q">
+              {item.question}
+              <i><Icon name="plus" class="ic-sm" /></i>
+            </summary>
+            <div class="faq-a"><p>{i === 1 ? <>
+              Operamos a través de tres unidades especializadas para cubrir necesidades integrales: <strong>ValBas Designs</strong> (comunicación digital), <strong>ValBas Experiencias</strong> (producción de eventos y activaciones) y <strong>ValBas Soluciones</strong> (abastecimiento de insumos operativos).
+            </> : item.answer}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</PageLayout>

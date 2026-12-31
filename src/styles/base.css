@@ -42,7 +42,7 @@ h1, h2, h3, h4, h5 {
   font-weight: 700;
 }
 
-p { margin: 0; }
+p { margin: 0; color: var(--swp-slate); }
 ul { margin: 0; padding: 0; list-style: none; }
 
 :focus-visible {
@@ -133,3 +133,4 @@ section[id] { scroll-margin-top: 96px; }
   }
   html { scroll-behavior: auto; }
 }
+

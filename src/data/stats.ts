@@ -12,14 +12,9 @@ export const statsHeading = {
   tail: 'interactivas y memorables desde el primer clic.',
 };
 
-/**
- * Poster frame for the studio reel. Set `embedUrl` to a YouTube/Vimeo
- * privacy-friendly embed to make the play button load a real video;
- * leave it empty and the button is hidden.
- */
 export const reel = {
-  image: '/images/reel-poster.webp',
-  alt: 'Personas revisando ideas y bocetos para una invitación digital',
+  image: '/images/preview/white.webp',
+  alt: 'Vista previa de una invitación digital Valbas',
   width: 1000,
   height: 625,
   embedUrl: '',

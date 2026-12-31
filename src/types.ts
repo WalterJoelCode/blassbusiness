@@ -1,10 +1,4 @@
-/**
- * Shared types for the theme's configuration and data files.
- *
- * Long-form content (projects, services, journal posts) is typed by the
- * content collection schemas in `src/content.config.ts` instead — use
- * `CollectionEntry<'projects'>` and friends for those.
- */
+/** Tipos compartidos de la configuración y los datos de Valbas. */
 
 /** Keys of the icons defined in `src/components/icons/IconSprite.astro`. */
 export type IconName =
@@ -71,9 +65,10 @@ export interface SiteConfig {
    * dimensions — the CSS sets the display height and the ratio prevents shift.
    */
   logo: { header: LogoImage; footer: LogoImage; iso: LogoImage };
-  /** Full name of the person the portfolio belongs to. */
+  designLogo: LogoImage;
+  /** Nombre de la marca. */
   author: string;
-  /** Role line shown under the hero and used in structured data. */
+  /** Descripción corta de la marca. */
   role: string;
   /** Default `<title>` for the homepage. */
   title: string;
@@ -95,11 +90,6 @@ export interface SiteConfig {
     location: string;
     /** Short availability line shown on the hero card and CTA. */
     availability: string;
-    /**
-     * Where the contact form posts. Leave empty to render the form
-     * unconnected — see the "Contact form" section of the README.
-     */
-    formEndpoint: string;
     /** WhatsApp URL. Leave it blank until the business number is available. */
     whatsapp: string;
     /** Social profile URLs managed from `src/config/business.ts`. */
@@ -133,29 +123,6 @@ export interface Stat {
   label: string;
 }
 
-export interface Testimonial {
-  quote: string;
-  name: string;
-  role: string;
-  avatar: string;
-  avatarAlt: string;
-  /** 1–5. */
-  rating: number;
-}
-
-export interface ProcessStep {
-  stage: string;
-  title: string;
-  body: string;
-  timing: string;
-}
-
-export interface Award {
-  year: string;
-  title: string;
-  detail: string;
-  tag: string;
-}
 
 export interface FaqItem {
   question: string;

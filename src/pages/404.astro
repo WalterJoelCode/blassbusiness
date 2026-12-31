@@ -1,19 +1,20 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import Button from '~/components/Button.astro';
+import { withBase } from '~/lib/utils';
 ---
 
-<BaseLayout title="Page not found" description="That page does not exist." noindex>
+<BaseLayout title="Página no encontrada" description="La página que buscas no está disponible." noindex>
   <section class="wrap nf">
     <p class="nf-code" aria-hidden="true">404</p>
-    <h1 class="d2">This page went the way of the fourth rebrand.</h1>
+    <h1 class="d2">No encontramos esta página.</h1>
     <p>
-      The link is broken, the page moved, or it never existed. The work, the journal and a
-      way to get in touch are all still where you left them.
+      Puede que el enlace haya cambiado o que la dirección no exista. Vuelve al inicio
+      o explora Valbas Design.
     </p>
     <div class="nf-actions">
-      <Button href="/" variant="lime">Back to the homepage</Button>
-      <Button href="/work/" variant="outline">See the work</Button>
+      <Button href={withBase('/')} variant="lime">Volver al inicio</Button>
+      <Button href={withBase('/designs/#invitaciones')} variant="outline">Ver Design</Button>
     </div>
   </section>
 </BaseLayout>

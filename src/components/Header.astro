@@ -6,50 +6,46 @@ import { primaryNav } from '~/data/navigation';
 import { withBase } from '~/lib/utils';
 
 const path = Astro.url.pathname;
-const isHome = path === '/' || path === '';
+const isDesigns = path === withBase('/designs/') || path.startsWith(withBase('/designs/'));
+const brandLogo = isDesigns ? siteConfig.designLogo : siteConfig.logo.header;
 
-/** Exact match gets `aria-current="page"`; an ancestor section is only styled. */
 function state(href: string) {
-  if (href === '/') return isHome ? 'page' : null;
-  if (path === href) return 'page';
-  return path.startsWith(href) ? 'section' : null;
-}
-
-/** On the homepage, nav items with an anchor scroll instead of navigating. */
-function target(href: string, anchor?: string) {
-  return isHome && anchor ? anchor : withBase(href);
+  if (href.includes('#')) return null;
+  const targetPath = withBase(href);
+  if (path === targetPath || path === targetPath.slice(0, -1)) return 'page';
+  return href !== '/' && path.startsWith(targetPath) ? 'section' : null;
 }
 ---
 
 <header class="hdr" id="top">
   <div class="wrap hdr-in">
-    <a class="brand" href={withBase('/')}>
+    <a class:list={['brand', isDesigns && 'brand-designs']} href={withBase(isDesigns ? '/designs/' : '/')}>
       <img
         class="brand-light"
-        src={withBase(siteConfig.logo.header.src)}
-        alt={`${siteConfig.name} — home`}
-        width={siteConfig.logo.header.width}
-        height={siteConfig.logo.header.height}
+        src={withBase(brandLogo.src)}
+        alt={isDesigns ? 'Valbas Design — inicio' : 'Grupo Valbas — inicio'}
+        width={brandLogo.width}
+        height={brandLogo.height}
         fetchpriority="high"
         decoding="async"
       />
       <img
         class="brand-dark"
-        src={withBase(siteConfig.logo.footer.src)}
-        alt={`${siteConfig.name} — home`}
-        width={siteConfig.logo.footer.width}
-        height={siteConfig.logo.footer.height}
+        src={withBase(brandLogo.src)}
+        alt={isDesigns ? 'Valbas Design — inicio' : 'Grupo Valbas — inicio'}
+        width={brandLogo.width}
+        height={brandLogo.height}
         decoding="async"
       />
     </a>
 
-    <nav class="nav" aria-label="Primary">
+    <nav class="nav" aria-label="Navegación principal">
       {
         primaryNav.map((item) => {
           const s = state(item.href);
           return (
             <a
-              href={target(item.href, item.anchor)}
+              href={withBase(item.href)}
               aria-current={s === 'page' ? 'page' : undefined}
               class={s === 'section' ? 'is-section' : undefined}
             >
@@ -61,7 +57,7 @@ function target(href: string, anchor?: string) {
     </nav>
 
     <div class="hdr-actions">
-      <Button href={siteConfig.contact.whatsapp} variant="ink" class="hdr-cta" icon="phone">WhatsApp</Button>
+      <Button href={withBase('/contact/')} variant="ink" class="hdr-cta" icon="phone">Contacto</Button>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false">
         <Icon name="moon" />
         <span class="sr-only">Cambiar a modo oscuro</span>
@@ -73,19 +69,19 @@ function target(href: string, anchor?: string) {
   </div>
 
   <div class="mnav" id="mnav">
-    <nav aria-label="Mobile">
+    <nav aria-label="Navegación móvil">
       {
         primaryNav.map((item) => {
           const s = state(item.href);
           return (
-            <a href={target(item.href, item.anchor)} aria-current={s === 'page' ? 'page' : undefined}>
+            <a href={withBase(item.href)} aria-current={s === 'page' ? 'page' : undefined}>
               {item.label}
             </a>
           );
         })
       }
     </nav>
-    <Button href={siteConfig.contact.whatsapp} variant="ink" icon="phone">WhatsApp</Button>
+    <Button href={withBase('/contact/')} variant="ink" icon="phone">Contacto</Button>
   </div>
 </header>
 
@@ -106,7 +102,7 @@ function target(href: string, anchor?: string) {
     themeToggle?.setAttribute('aria-label', label);
     themeToggle?.setAttribute('aria-pressed', dark ? 'true' : 'false');
     themeToggle?.querySelector('.sr-only')?.replaceChildren(label);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#000000' : '#b02a29');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#000000' : '#00377b');
   };
 
   setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light', false);
@@ -167,7 +163,7 @@ function target(href: string, anchor?: string) {
     });
 
     // Never leave the drawer open when it is no longer reachable.
-    const wide = window.matchMedia('(min-width: 1001px)');
+    const wide = window.matchMedia('(min-width: 1251px)');
     wide.addEventListener('change', (e) => {
       if (e.matches) setOpen(false);
     });

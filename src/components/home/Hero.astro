@@ -14,7 +14,7 @@ import { hero } from '~/data/highlights';
         {hero.nameLines.map((line) => <em>{line}</em>)}
       </h1>
       <p class="hero-copy">{hero.intro}</p>
-      <Button href={siteConfig.contact.whatsapp || '#contact'} variant="lime" icon="phone">{hero.ctaLabel}</Button>
+      <Button href={siteConfig.contact.whatsapp || '#contact'} variant="lime" class="hero-whatsapp" icon="phone">{hero.ctaLabel}</Button>
     </div>
 
     <div class="hero-right-stage">
@@ -33,7 +33,7 @@ import { hero } from '~/data/highlights';
     </div>
   </div>
 
-  <a class="hero-mark" href="#criterios" aria-label="Ver nuestros criterios">
+  <a class="hero-mark" href="#experiencia" aria-label="Conocer la experiencia digital">
     <Icon name="asterisk" />
   </a>
 </section>

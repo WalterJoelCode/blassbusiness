@@ -38,22 +38,25 @@ import { withBase } from '~/lib/utils';
     </div>
 
     <div class="collab-details rev rev-d1">
+      <p class="collab-sub">{collaborate.intro}</p>
+      <ol class="collab-features">
+        {collaborate.features.map((feature) => <li>{feature}</li>)}
+      </ol>
       <p class="collab-sub">{collaborate.body}</p>
+      <p class="collab-sub">{collaborate.print}</p>
 
       <div class="collab-panel">
-        <a class="cbox" href={siteConfig.contact.whatsapp || '#contact'}>
-          <i><Icon name="phone" /></i>
-          <span>
-            <span class="cbox-lbl">WhatsApp</span>
-            <span class="cbox-val">Abrir WhatsApp</span>
-          </span>
+        <a class="cbox" href="#faq">
+          <i><Icon name="plus" /></i>
+          <span class="cbox-val">Preguntas frecuentes</span>
         </a>
-        <a class="cbox" href={siteConfig.contact.instagram || '#contact'}>
+        <a class="cbox" href={siteConfig.contact.whatsapp || '#contact'} target="_blank" rel="noopener noreferrer">
+          <i><Icon name="phone" /></i>
+          <span class="cbox-val">WhatsApp</span>
+        </a>
+        <a class="cbox" href={siteConfig.contact.instagram || '#contact'} target="_blank" rel="noopener noreferrer">
           <i><Icon name="instagram" /></i>
-          <span>
-            <span class="cbox-lbl">Instagram</span>
-            <span class="cbox-val">Abrir Instagram</span>
-          </span>
+          <span class="cbox-val">Instagram</span>
         </a>
       </div>
     </div>

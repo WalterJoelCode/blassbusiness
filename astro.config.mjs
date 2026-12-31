@@ -7,7 +7,7 @@ import sitemap from '@astrojs/sitemap';
  *
  * Change `DEFAULT_SITE` (or set a `SITE_URL` environment variable at build time)
  * before deploying — it is used for canonical URLs, Open Graph tags, the
- * sitemap, the RSS feed and robots.txt.
+ * sitemap and robots.txt.
  */
 const DEFAULT_SITE = 'https://grupovalbas.com';
 const GITHUB_PAGES_BASE = '/blassbusiness';
@@ -24,7 +24,7 @@ const site = base && configuredSite.pathname.replace(/\/$/, '') === base.replace
   : configuredSite.href;
 // Legal and error pages should not appear in the sitemap. All other generated
 // routes are public pages and are kept in sync with their canonical URLs.
-const excludedSitemapRoutes = /\/(?:404|privacy|terms)(?:\/|$)/;
+const excludedSitemapRoutes = /\/(?:404|privacy|terms|experiencias|soluciones)(?:\/|$)/;
 
 export default defineConfig({
   site,
