@@ -11,7 +11,7 @@
     "invitaciones-digitales"
   ],
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.23.4"
   },
   "scripts": {
     "dev": "astro dev",
@@ -22,15 +22,18 @@
     "check": "astro check",
     "sync": "astro sync",
     "astro": "astro",
-    "audit:static": "node scripts/audit-static.mjs"
+    "audit:static": "node scripts/audit-static.mjs",
+    "deploy:check": "wrangler deploy --dry-run",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.4",
-    "astro": "^7.3.3",
-    "gsap": "^3.15.1"
+    "@astrojs/sitemap": "3.7.4",
+    "astro": "7.5.8",
+    "gsap": "3.15.1"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
-    "typescript": "^5.9.3"
+    "@astrojs/check": "0.9.10",
+    "typescript": "5.9.3",
+    "wrangler": "4.177.0"
   }
 }
