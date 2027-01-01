@@ -4,7 +4,7 @@ Sitio estático de Grupo ValBas, desarrollado con Astro. Incluye las áreas de D
 
 ## Desarrollo y validación
 
-Se requiere Node.js 22.12 o superior. La versión de referencia para el despliegue es Node.js 22.
+Se requiere Node.js 22.23.4.23.4 o superior. La versión de referencia para el despliegue es Node.js 22.
 
 ```bash
 npm ci
@@ -43,3 +43,7 @@ Privacidad y Términos permanecen excluidos del sitemap y marcados `noindex` por
 ## Derechos y licencias
 
 La identidad y los contenidos de Grupo ValBas pertenecen a su titular. La base técnica deriva de **SWP Freelancer Portfolio** y conserva su licencia [MIT](LICENSE) para el software. Consulta [CREDITS.md](CREDITS.md) para las licencias de fuentes e iconos.
+
+## Despliegue estático con Wrangler
+
+El archivo `wrangler.jsonc` publica únicamente los recursos de `dist/` con Workers Static Assets; no usa adaptador SSR ni un archivo de Worker. Ejecuta `npm run build` y `npm run deploy:check` para validar el empaquetado. Para publicar, usa `npm run deploy` con una sesión y cuenta de Cloudflare configuradas. Si ya existe un Worker con otro nombre, ajusta `name` en la configuración antes de publicar.
