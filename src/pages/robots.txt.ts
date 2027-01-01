@@ -6,7 +6,7 @@ import { withBase } from '~/lib/utils';
  * `site` value configured in `astro.config.mjs`.
  */
 export function GET(context: APIContext) {
-  const sitemap = new URL(withBase('/sitemap-index.xml'), context.site ?? 'http://localhost:4321').href;
+  const sitemap = new URL(withBase('/sitemap.xml'), context.site ?? 'http://localhost:4321').href;
 
   return new Response(
     `User-agent: *\nAllow: /\n\nSitemap: ${sitemap}\n`,

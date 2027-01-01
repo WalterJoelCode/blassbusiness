@@ -34,28 +34,3 @@ export function canonicalUrl(url: URL, site: URL | undefined): string {
     : `${url.pathname}/`;
   return new URL(pathname, origin).href;
 }
-
-/** e.g. `22 Jul 2026` */
-export function formatDate(date: Date, locale = 'en-GB'): string {
-  return new Intl.DateTimeFormat(locale, {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(date);
-}
-
-/** `2026-07-22`, for `<time datetime>` and structured data. */
-export function isoDate(date: Date): string {
-  return date.toISOString().split('T')[0]!;
-}
-
-/** Hide drafts in production but keep them visible while developing. */
-export function isVisible(entry: { data: { draft?: boolean } }): boolean {
-  return import.meta.env.DEV || !entry.data.draft;
-}
-
-/** Pads a number for the `S/01` style labels. */
-export function pad(n: number, width = 2): string {
-  return String(n).padStart(width, '0');
-}

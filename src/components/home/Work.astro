@@ -25,7 +25,13 @@ const invitationTypes = [
         <a class:list={['work-card invitation-card', 'rev', i % 3 > 0 && `rev-d${i % 3}`]} href="#contact">
           <div class:list={['work-media', 'invitation-media', type.image && 'has-image']}>
             {type.image ? (
-              <img src={withBase(type.image)} alt={`Vista previa de invitación para ${type.title}`} width="1240" height="1240" loading="lazy" decoding="async" />
+              <img
+                src={withBase(type.image)}
+                srcset={`${withBase(type.image.replace('.webp', '-640.webp'))} 640w, ${withBase(type.image)} 1254w`}
+                sizes="(max-width: 680px) calc((100vw - 52px) / 2), (max-width: 1200px) calc((100vw - 72px) / 3), (max-width: 1599px) 25vw, 280px"
+                alt={`Vista previa de invitación para ${type.title}`}
+                width="1254" height="1254" loading="lazy" decoding="async"
+              />
             ) : (
               <span>Valbas</span>
             )}

@@ -1,0 +1,38 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Hero from '~/components/home/Hero.astro';
+import Collaborate from '~/components/home/Collaborate.astro';
+import Toolkit from '~/components/home/Toolkit.astro';
+import Work from '~/components/home/Work.astro';
+import CustomServices from '~/components/home/CustomServices.astro';
+import Faq from '~/components/home/Faq.astro';
+import Cta from '~/components/home/Cta.astro';
+import siteConfig from '~/config/site';
+import { graph, faqPageSchema, organizationSchema, breadcrumbSchema } from '~/lib/jsonld';
+import { faq } from '~/data/faq';
+
+const jsonLd = graph([
+  organizationSchema(siteConfig),
+  breadcrumbSchema([
+    { name: 'Inicio', url: `${siteConfig.url}/` },
+    { name: 'Design', url: `${siteConfig.url}/designs/` },
+  ]),
+  faqPageSchema(faq),
+]);
+---
+
+<BaseLayout
+  title="Invitaciones digitales y diseño personalizado"
+  description="Invitaciones digitales personalizadas e interactivas para bodas, cumpleaños, graduaciones y momentos especiales."
+  image="/og-valbas.png"
+  imageAlt="ValBas Design: invitaciones digitales personalizadas"
+  jsonLd={jsonLd}
+>
+  <Hero />
+  <Collaborate />
+  <Toolkit />
+  <Work />
+  <CustomServices />
+  <Faq />
+  <Cta id="contact" instagram={siteConfig.contact.designInstagram} />
+</BaseLayout>

@@ -1,37 +1,31 @@
 ---
-import PageLayout from '~/layouts/PageLayout.astro';
-
-const updated = 'Política en preparación; se actualizará al habilitar formularios, analítica o servicios externos.';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import siteConfig from '~/config/site';
 ---
 
-<PageLayout
-  title="Privacidad"
-  heading="Privacidad"
-  eyebrow="Información legal"
-  intro="Información provisional sobre el tratamiento de datos en el sitio."
-  description="Información provisional sobre la privacidad de Valbas."
-  crumbs={[{ label: 'Privacidad' }]}
-  noindex
->
-  <section class="wrap sec" style="padding-top:0">
-    <div class="prose rev">
-      <p class="form-note">
-        Esta información es provisional y no constituye asesoría legal.
-      </p>
+<BaseLayout title="Privacidad" description="Información sobre privacidad y uso de datos en el sitio de Grupo ValBas." noindex>
+  <section class="wrap legal-page" aria-labelledby="privacy-title">
+    <h1 class="d1 legal-title rev rev-top" id="privacy-title">Privacidad</h1>
+    <div class="prose legal-prose rev">
+      <p class="form-note">Información provisional sujeta a revisión legal y a la confirmación de las prácticas de Grupo ValBas.</p>
 
-      <h2>Datos del sitio</h2>
-      <p>
-        Actualmente el sitio no habilita formularios ni recopila datos de contacto desde
-        este sitio. Cualquier cambio en esa configuración se reflejará en esta política.
-      </p>
+      <h2>Alcance</h2>
+      <p>Esta información describe aspectos generales de privacidad relacionados con el sitio de Grupo ValBas y sus canales de contacto. Los servicios contratados o las invitaciones creadas para cada cliente pueden requerir condiciones adicionales.</p>
 
-      <h2>Servicios externos</h2>
-      <p>
-        Si se habilitan enlaces, formularios, analítica o plataformas de terceros, esos
-        servicios podrán tratar información según sus propias políticas.
-      </p>
+      <h2>Información de contacto</h2>
+      <p>El sitio no dispone actualmente de un formulario de contacto. Si decides escribirnos por correo, WhatsApp o Instagram, puedes compartir datos como tu nombre, tus datos de contacto y la información necesaria para atender tu consulta o preparar una propuesta. Evita enviar información sensible que no sea necesaria.</p>
 
-      <p class="mini muted">{updated}</p>
+      <h2>Datos del navegador</h2>
+      <p>El sitio utiliza almacenamiento local para recordar tu preferencia de modo claro u oscuro y almacenamiento de sesión para recordar la visualización de una animación en Design. Puedes administrar o eliminar estos datos desde la configuración de tu navegador. Los proveedores de alojamiento y conexión también podrían tratar datos técnicos, como la dirección IP y registros de acceso, conforme a sus propias condiciones.</p>
+
+      <h2>Enlaces y servicios externos</h2>
+      <p>Al abrir WhatsApp, Instagram u otros enlaces externos, accedes a servicios de terceros que cuentan con sus propias políticas y controles de privacidad. Te recomendamos consultarlos antes de compartir información.</p>
+
+      <h2>Solicitudes y consultas</h2>
+      <p>Para consultar sobre el tratamiento de tus datos o solicitar acceso, actualización o eliminación cuando corresponda, puedes escribir a <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>. Las solicitudes se atenderán conforme a la normativa aplicable y a las circunstancias de cada caso.</p>
+
+      <h2>Cambios</h2>
+      <p>Esta información podrá actualizarse cuando se definan o cambien las prácticas del sitio, sus servicios o los requisitos aplicables. Consulta esta página periódicamente.</p>
     </div>
   </section>
-</PageLayout>
+</BaseLayout>

@@ -1,40 +1,31 @@
 ---
-import PageLayout from '~/layouts/PageLayout.astro';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import siteConfig from '~/config/site';
 ---
 
-<PageLayout
-  title="Términos de uso"
-  heading="Términos de uso"
-  eyebrow="Información legal"
-  intro="Condiciones provisionales para el uso del sitio de Valbas."
-  description="Términos de uso provisionales de Valbas."
-  crumbs={[{ label: 'Términos de uso' }]}
-  noindex
->
-  <section class="wrap sec" style="padding-top:0">
-    <div class="prose rev">
-      <p class="form-note">
-        Esta página se encuentra en preparación y no constituye una oferta comercial ni
-        asesoría legal.
-      </p>
+<BaseLayout title="Términos de uso" description="Condiciones generales de uso del sitio de Grupo ValBas." noindex>
+  <section class="wrap legal-page" aria-labelledby="terms-title">
+    <h1 class="d1 legal-title rev rev-top" id="terms-title">Términos de uso</h1>
+    <div class="prose legal-prose rev">
+      <p class="form-note">Contenido provisional sujeto a revisión legal y a las condiciones que se acuerden para cada servicio.</p>
 
       <h2>Uso del sitio</h2>
-      <p>
-        Puedes consultar y compartir el contenido mediante sus enlaces. La identidad visual,
-        textos y recursos de Valbas no pueden utilizarse como propios sin autorización.
-      </p>
+      <p>Este sitio presenta información sobre Grupo ValBas, sus áreas y servicios. Puedes navegar y compartir enlaces a sus páginas. Te pedimos utilizarlo de forma responsable y no intentar alterar su funcionamiento ni acceder sin autorización a sistemas o información ajenos.</p>
 
-      <h2>Información y servicios</h2>
-      <p>
-        La información del sitio tiene carácter informativo. Los detalles, alcance y precio de
-        una invitación se acuerdan directamente antes de iniciar un proyecto.
-      </p>
+      <h2>Información y contratación</h2>
+      <p>Las descripciones y ejemplos del sitio son informativos. La disponibilidad, el alcance, el precio, los plazos y las condiciones de cada proyecto o suministro se definirán en la propuesta o acuerdo correspondiente antes de contratar. Si tienes dudas, solicita los detalles por nuestros canales de contacto.</p>
+
+      <h2>Contenido y materiales</h2>
+      <p>Los textos, diseños, marcas y demás recursos del sitio pertenecen a sus respectivos titulares y no deben utilizarse como propios sin autorización. Cuando compartas materiales para un proyecto, debes contar con las autorizaciones necesarias para su uso. La entrega y los derechos sobre archivos finales o editables se definirán en cada acuerdo.</p>
+
+      <h2>Enlaces externos y funcionamiento</h2>
+      <p>El sitio puede enlazar a plataformas de terceros, que funcionan bajo sus propias condiciones. El acceso al sitio o a esos servicios puede verse interrumpido por mantenimiento, fallos técnicos u otras circunstancias; las responsabilidades se determinarán conforme a la ley y los acuerdos aplicables.</p>
+
+      <h2>Derechos y consultas</h2>
+      <p>Estos términos no limitan los derechos que correspondan a las personas consumidoras y usuarias conforme a la legislación aplicable. Para consultas sobre el sitio o un servicio, escribe a <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>.</p>
 
       <h2>Actualizaciones</h2>
-      <p>
-        Valbas puede actualizar el contenido y estos términos cuando sea necesario.
-      </p>
-
+      <p>Grupo ValBas podrá actualizar esta información para reflejar cambios en el sitio o en sus servicios. La versión publicada será la disponible para consulta en esta página.</p>
     </div>
   </section>
-</PageLayout>
+</BaseLayout>

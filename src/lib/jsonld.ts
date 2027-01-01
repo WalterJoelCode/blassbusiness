@@ -48,24 +48,6 @@ export function localBusinessSchema(site: SiteConfig): Json {
   };
 }
 
-export function serviceSchema(
-  site: SiteConfig,
-  service: { name: string; description: string; url: string; image?: string }
-): Json {
-  return {
-    '@type': 'Service',
-    name: service.name,
-    description: service.description,
-    url: service.url,
-    provider: { '@id': `${site.url}/#organization` },
-    areaServed: { '@type': 'Country', name: business.location },
-    ...(service.image ? { image: service.image } : {}),
-  };
-}
-
-/** @deprecated Use organizationSchema for all new Valbas pages. */
-export const personSchema = organizationSchema;
-
 export function websiteSchema(site: SiteConfig): Json {
   return {
     '@type': 'WebSite',
@@ -75,35 +57,6 @@ export function websiteSchema(site: SiteConfig): Json {
     description: site.description,
     inLanguage: site.locale,
     publisher: { '@id': `${site.url}/#organization` },
-  };
-}
-
-export function blogPostingSchema(
-  site: SiteConfig,
-  post: {
-    title: string;
-    description: string;
-    url: string;
-    image: string;
-    datePublished: string;
-    dateModified?: string;
-    author: string;
-    keywords?: string[];
-  }
-): Json {
-  return {
-    '@type': 'BlogPosting',
-    headline: post.title,
-    description: post.description,
-    url: post.url,
-    image: post.image,
-    datePublished: post.datePublished,
-    dateModified: post.dateModified ?? post.datePublished,
-    author: { '@type': 'Person', name: post.author, url: `${site.url}/` },
-    publisher: { '@id': `${site.url}/#organization` },
-    mainEntityOfPage: { '@type': 'WebPage', '@id': post.url },
-    inLanguage: site.locale,
-    ...(post.keywords?.length ? { keywords: post.keywords.join(', ') } : {}),
   };
 }
 
@@ -132,5 +85,5 @@ export function faqPageSchema(items: { question: string; answer: string }[]): Js
 
 /** Wraps one or more schema objects in a single `@graph` document. */
 export function graph(nodes: Json[]): string {
-  return JSON.stringify({ '@context': 'https://schema.org', '@graph': nodes });
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': nodes }).replace(/</g, '\\u003c');
 }

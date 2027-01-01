@@ -1,8 +1,6 @@
 ---
 import Icon from '../Icon.astro';
 import Button from '../Button.astro';
-import Signature from '../art/Signature.astro';
-import siteConfig from '~/config/site';
 import { about } from '~/data/highlights';
 import { withBase } from '~/lib/utils';
 
@@ -26,10 +24,6 @@ const { headingLevel: Heading = 'h2', id = 'about' } = Astro.props;
         loading="lazy"
         decoding="async"
       />
-      <div class="about-badge">
-        <b>{about.badge.value}</b>
-        <span>{about.badge.label}</span>
-      </div>
     </div>
 
     <div class="rev rev-d1">
@@ -48,10 +42,7 @@ const { headingLevel: Heading = 'h2', id = 'about' } = Astro.props;
         }
       </ul>
 
-      <div class="about-sign">
-        <Signature label={`Signature of ${siteConfig.author}`} />
-        <Button href={about.ctaHref} variant="outline">{about.ctaLabel}</Button>
-      </div>
+      <div class="about-sign"><Button href={withBase(about.ctaHref)} variant="outline">{about.ctaLabel}</Button></div>
     </div>
   </div>
 </section>

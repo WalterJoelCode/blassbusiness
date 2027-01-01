@@ -1,0 +1,43 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import SectionHeading from '~/components/SectionHeading.astro';
+import Cta from '~/components/home/Cta.astro';
+import siteConfig from '~/config/site';
+import { withBase } from '~/lib/utils';
+import { graph, organizationSchema, breadcrumbSchema } from '~/lib/jsonld';
+
+const services = [
+  { title: 'Activaciones', description: 'Experiencias que acercan marcas y personas en torno a una idea.', image: '/images/experiencias/activaciones.webp', alt: 'Personas brindando alrededor de una mesa', size: 1001 },
+  { title: 'Eventos corporativos', description: 'Encuentros diseñados para conectar equipos, clientes y organizaciones.', image: '/images/experiencias/eventos-corporativos.webp', alt: 'Personas reunidas en un encuentro de trabajo', size: 1200 },
+  { title: 'Catering y alimentos', description: 'Opciones de alimentos para acompañar y complementar cada ocasión.', image: '/images/experiencias/catering.webp', alt: 'Servicio de bocadillos presentado en una bandeja', size: 1000 },
+];
+const jsonLd = graph([
+  organizationSchema(siteConfig),
+  breadcrumbSchema([
+    { name: 'Inicio', url: `${siteConfig.url}/` },
+    { name: 'Experiencias', url: `${siteConfig.url}/experiencias/` },
+  ]),
+]);
+---
+
+<BaseLayout title="Experiencias y eventos corporativos" description="ValBas Experiencias: activaciones, eventos corporativos y catering para crear momentos memorables." jsonLd={jsonLd}>
+  <section class="wrap experience-hero" aria-labelledby="experience-title">
+    <div class="experience-hero-content">
+      <h1 class="d1 rev rev-top" id="experience-title">Creamos momentos que <em>brillan.</em></h1>
+      <p class="lead rev rev-top">Diseñamos y desarrollamos experiencias memorables que conectan personas, marcas y emociones. Transformamos cada evento, actividad o iniciativa en una oportunidad para conectar con tus audiencias.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec sec-top" aria-labelledby="experience-services-title">
+    <SectionHeading class="rev" eyebrow="ValBas Experiencias" title="Servicios personalizados" intro="Creamos experiencias adaptadas a cada ocasión y a las personas que forman parte de ella." id="experience-services-title" />
+    <div class="experience-services-grid">
+      {services.map((service, i) => (
+        <article class:list={['experience-service-card', 'rev', i > 0 && `rev-d${i}`]}>
+          <div class="experience-service-image"><img src={withBase(service.image)} srcset={`${withBase(service.image.replace('.webp', '-640.webp'))} 640w, ${withBase(service.image)} ${service.size}w`} sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1320px) calc((100vw - 76px) / 3), 420px" alt={service.alt} width={service.size} height={service.size} loading="lazy" decoding="async" /></div>
+          <div class="experience-service-copy"><h3>{service.title}</h3><p>{service.description}</p></div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <Cta />
+</BaseLayout>

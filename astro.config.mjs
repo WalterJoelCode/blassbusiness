@@ -1,13 +1,14 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { copyFile } from 'node:fs/promises';
 
 /**
  * The canonical origin of the deployed site.
  *
  * Change `DEFAULT_SITE` (or set a `SITE_URL` environment variable at build time)
  * before deploying — it is used for canonical URLs, Open Graph tags, the
- * sitemap, the RSS feed and robots.txt.
+ * sitemap and robots.txt.
  */
 const DEFAULT_SITE = 'https://grupovalbas.com';
 const GITHUB_PAGES_BASE = '/blassbusiness';
@@ -44,6 +45,14 @@ export default defineConfig({
     sitemap({
       filter: (page) => !excludedSitemapRoutes.test(new URL(page).pathname),
     }),
+    {
+      name: 'sitemap-xml-alias',
+      hooks: {
+        'astro:build:done': async ({ dir }) => {
+          await copyFile(new URL('sitemap-index.xml', dir), new URL('sitemap.xml', dir));
+        },
+      },
+    },
   ],
 
   prefetch: {

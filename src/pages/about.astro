@@ -1,38 +1,97 @@
 ---
-import PageLayout from '~/layouts/PageLayout.astro';
-import About from '~/components/home/About.astro';
-import Toolkit from '~/components/home/Toolkit.astro';
-import Process from '~/components/home/Process.astro';
-import Awards from '~/components/home/Awards.astro';
-import Testimonials from '~/components/home/Testimonials.astro';
-import StatsBand from '~/components/home/StatsBand.astro';
-import Cta from '~/components/home/Cta.astro';
+import BaseLayout from '~/layouts/BaseLayout.astro';
 import siteConfig from '~/config/site';
+import { withBase } from '~/lib/utils';
 import { graph, organizationSchema, breadcrumbSchema } from '~/lib/jsonld';
+
+const values = [
+  { name: 'Innovación', description: 'Buscamos nuevas formas de crear valor y transformar ideas en oportunidades.' },
+  { name: 'Compromiso', description: 'Trabajamos con responsabilidad y dedicación para alcanzar resultados.' },
+  { name: 'Confianza', description: 'Construimos relaciones sólidas basadas en la transparencia y el respeto.' },
+  { name: 'Excelencia', description: 'Cuidamos cada detalle para ofrecer experiencias y soluciones de calidad.' },
+  { name: 'Cercanía', description: 'Escuchamos, comprendemos y acompañamos a nuestros clientes en cada paso.' },
+];
 
 const jsonLd = graph([
   organizationSchema(siteConfig),
   breadcrumbSchema([
-    { name: 'Home', url: `${siteConfig.url}/` },
-    { name: 'About', url: `${siteConfig.url}/about/` },
+    { name: 'Inicio', url: `${siteConfig.url}/` },
+    { name: 'Quienes somos', url: `${siteConfig.url}/about/` },
   ]),
 ]);
 ---
 
-<PageLayout
-  title="Sobre Valbas: invitaciones digitales en Nicaragua"
-  heading="Invitaciones digitales hechas para celebrar"
-  eyebrow="Sobre Valbas"
-  intro="Creamos invitaciones web personalizadas e interactivas para bodas, cumpleaños, graduaciones y eventos especiales en Nicaragua."
-  description="Conoce Valbas, un servicio nicaragüense de invitaciones digitales e interactivas para bodas, cumpleaños y eventos personalizados."
-  crumbs={[{ label: 'Sobre Valbas' }]}
+<BaseLayout
+  title="Quiénes somos"
+  description="Conoce el propósito, los valores y la forma de trabajar de Grupo ValBas."
   jsonLd={jsonLd}
 >
-  <About headingLevel="h2" id="background" />
-  <StatsBand />
-  <Toolkit />
-  <Process />
-  <Awards />
-  <Testimonials />
-  <Cta />
-</PageLayout>
+  <section class="wrap sec about-page-section about-page-hero" aria-labelledby="about-page-title">
+    <div class="rev">
+
+      <p class="eyebrow">Grupo ValBas</p>
+      <h1 class="d2" id="about-page-title">Creamos experiencias, conectamos soluciones.</h1>
+    </div>
+    <div class="brand-home-mark rev rev-d1">
+      <img src={withBase(siteConfig.logo.header.src)} alt="Logo de Grupo ValBas" width={siteConfig.logo.header.width} height={siteConfig.logo.header.height} decoding="async" />
+    </div>
+  </section>
+
+  <section class="wrap sec-tight about-page-section" aria-labelledby="about-story-title">
+    <div class="about-story-card rev">
+      <div>
+        <p class="eyebrow">Quienes somos</p>
+        <h2 class="d2" id="about-story-title">Ideas que crean conexiones.</h2>
+      </div>
+      <div class="about-story-copy">
+        <p>En Grupo ValBas brindamos soluciones para construir junto a nuestros clientes las mejores experiencias, conectándolos con propuestas a su medida.</p>
+        <p>Somos una organización que busca transformar ideas en un impacto real, combinando creatividad, innovación y calidad para ser el mejor aliado en ayudar a nuestros clientes a crear momentos de calidad en familia o empresas.</p>
+        <p>Más que ofrecer servicios, buscamos construir relaciones de confianza, comprender las necesidades de quienes nos eligen y desarrollar soluciones que generen resultados y experiencias memorables.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust values-strip rev" aria-label="Nuestros valores: Innovación, Compromiso, Confianza, Excelencia y Cercanía">
+    <div class="values-marquee">
+      <div class="values-track">
+        {[0, 1].map((copy) => (
+          <div class="values-group" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {values.map((value) => <span class="values-word"><span aria-hidden="true">✳</span>{value.name}</span>)}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec about-page-section" aria-labelledby="purpose-title">
+    <div class="about-purpose-grid">
+      <div class="about-purpose-card rev">
+        <p class="eyebrow">Lo que nos mueve</p>
+        <h2 class="d2" id="purpose-title">Nuestro propósito</h2>
+        <p>Conectar ideas, personas y oportunidades para crear experiencias que aporten valor y soluciones que marquen la diferencia.</p>
+      </div>
+      <div class="about-values-card rev rev-d1">
+        <p class="eyebrow">Nuestra forma de trabajar</p>
+        <h2 class="d2">Nuestros valores</h2>
+        <ul class="about-values-list">
+          {values.map((value, i) => (
+            <li>
+              <span class="about-value-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div><h3>{value.name}</h3><p>{value.description}</p></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="wrap sec about-page-section rev" aria-labelledby="about-areas-title">
+    <p class="eyebrow">Nuestras áreas</p>
+    <h2 class="d2 about-areas-title" id="about-areas-title">Conoce nuestras áreas</h2>
+    <div class="about-areas-list">
+      <article id="designs" class="about-area-block"><h3>ValBas Designs</h3><p>Transformamos ideas en diseños que conectan mediante soluciones de comunicación digital.</p><a href={withBase('/designs/')}>Conoce Design <span aria-hidden="true">↗</span></a></article>
+      <article id="experiencias" class="about-area-block"><h3>ValBas Experiencias</h3><p>Creamos momentos que brillan a través de experiencias y eventos.</p><a href={withBase('/experiencias/')}>Conoce Experiencias <span aria-hidden="true">↗</span></a></article>
+      <article id="soluciones" class="about-area-block"><h3>ValBas Soluciones</h3><p>Conectamos necesidades con soluciones y abastecimiento de insumos operativos.</p><a href={withBase('/soluciones/')}>Conoce Soluciones <span aria-hidden="true">↗</span></a></article>
+    </div>
+  </section>
+
+</BaseLayout>

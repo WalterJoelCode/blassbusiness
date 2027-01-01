@@ -5,26 +5,27 @@
    Change these values to re-skin the whole site.
    ============================================================ */
 :root {
-  /* Valbas palette: Redwood, Burnt Umber, Cool Blue, Light Grayish, cool white, Chantilly */
-  --swp-lime: #b02a29;
-  --swp-lime-deep: #6d120b;
-  --swp-ink: #113047;
-  --swp-graphite: #1d4057;
-  --swp-slate: #4f6b7c;
+  /* Paleta de marca Valbas */
+  --swp-lime: #265ff9;
+  --swp-lime-deep: #00377b;
+  --swp-ink: #00377b;
+  --swp-graphite: #333333;
+  --swp-slate: #555555;
   --swp-mist: #eef5f8;
   --swp-line: #dce5e9;
-  --swp-faint: #739ab9;
+  --swp-faint: #46c4fc;
   --swp-shell: #ffffff;
-  --swp-dark: #113047;
+  --swp-dark: #00377b;
 
   /* Status */
-  --swp-live: #739ab9;
+  --swp-live: #46c4fc;
   --swp-accent-ink: #f3f3ea;
-  --swp-hero-accent: #b02a29;
+  --swp-hero-accent: #ffbe00;
 
   /* Typography */
-  --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-body: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Segoe UI', system-ui, sans-serif;
+  --swp-gold: #ffbe00;
+  --font-body: 'Segoe UI', system-ui, sans-serif;
 
   /* Layout */
   --pad: clamp(20px, calc((100vw - 1320px) / 2), 300px);
@@ -37,8 +38,8 @@
   --r-pill: 999px;
 
   /* Rhythm */
-  --sec: clamp(64px, 7vw, 110px);
-  --sec-tight: clamp(44px, 5vw, 72px);
+  --sec: clamp(28px, 4vw, 52px);
+  --sec-tight: var(--sec);
 
   /* Motion */
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -49,17 +50,17 @@
    every component's light styles. */
 html[data-theme='dark'] {
   color-scheme: dark;
-  --swp-lime: #d8504d;
-  --swp-lime-deep: #a82224;
+  --swp-lime: #265ff9;
+  --swp-lime-deep: #00377b;
   --swp-ink: #f7f8f6;
-  --swp-graphite: #d9e6ec;
-  --swp-slate: #a9bac2;
-  --swp-mist: #111417;
-  --swp-line: #2a3238;
-  --swp-faint: #8ab5d2;
+  --swp-graphite: #dedede;
+  --swp-slate: #b5b5b5;
+  --swp-mist: #171717;
+  --swp-line: #333333;
+  --swp-faint: #46c4fc;
   --swp-shell: #000000;
-  --swp-dark: #050607;
-  --swp-live: #8ab5d2;
+  --swp-dark: #00377b;
+  --swp-live: #46c4fc;
   --swp-accent-ink: #f3f3ea;
-  --swp-hero-accent: #739ab9;
+  --swp-hero-accent: #ffbe00;
 }

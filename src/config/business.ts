@@ -12,13 +12,14 @@ const contact = {
   /** URL completa de WhatsApp, generada con el teléfono comercial. */
   whatsapp: 'https://wa.me/50581790110',
   /** URL completa del perfil de Instagram. */
-  instagram: 'https://www.instagram.com/valbasdesigns/',
+  instagram: 'https://www.instagram.com/grupovalbas/',
+  /** Perfil específico de ValBas Design. */
+  designInstagram: 'https://www.instagram.com/valbasdesigns/',
   /** URLs opcionales de otras redes. */
   facebook: '',
   linkedin: '',
   tiktok: '',
   github: 'https://github.com/WalterJoelCode',
-  formEndpoint: '',
 };
 
 const social = [
@@ -28,15 +29,20 @@ const social = [
 ].filter((item) => item.href.trim());
 
 export const business = {
-  name: 'Valbas',
-  brand: 'Valbas',
-  role: 'Invitaciones digitales interactivas',
+  name: 'Grupo ValBas',
+  brand: 'Grupo ValBas',
+  role: 'Diseño, experiencias y soluciones',
   description:
-    'Valbas crea invitaciones web personalizadas e interactivas para celebrar momentos únicos.',
+    'Grupo ValBas ofrece diseño, experiencias y soluciones para personas y empresas en Nicaragua.',
   locale: 'es-NI',
   countryCode: 'NI',
   location: 'Nicaragua',
   logo: {
+    src: '/images/grupo-valbas-logo.svg',
+    width: 220,
+    height: 104,
+  },
+  designLogo: {
     src: '/images/valbas-logo.svg',
     width: 334,
     height: 112,
@@ -50,8 +56,8 @@ export const business = {
   social,
   availability: 'Momentos únicos, experiencias digitales inolvidables.',
   about:
-    'Experiencias digitales personalizadas para anunciar, compartir y recordar los momentos que más importan.',
-  copyrightHolder: 'Valbas',
+    'Diseño, experiencias y soluciones digitales para conectar y celebrar los momentos que importan.',
+  copyrightHolder: 'Grupo Valbas',
 };
 
 export default business;

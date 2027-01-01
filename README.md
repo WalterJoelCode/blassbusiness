@@ -1,48 +1,45 @@
-# BlassDesigns
+# Grupo ValBas
 
-Sitio web de **BlassDesigns**, iniciativa de Blass Business para crear invitaciones digitales personalizadas e interactivas. El proyecto está desarrollado con Astro y se publica como sitio estático en GitHub Pages.
+Sitio estático de Grupo ValBas, desarrollado con Astro. Incluye las áreas de Design, Experiencias y Soluciones, además de información institucional y canales de contacto.
 
-## Desarrollo local
+## Desarrollo y validación
 
-Requiere Node.js 22 o superior.
+Se requiere Node.js 22.12 o superior. La versión de referencia para el despliegue es Node.js 22.
 
 ```bash
 npm ci
 npm run dev
-```
-
-Para generar la versión de producción:
-
-```bash
+npm run check
 npm run build
+npm run audit:static
 ```
 
-El resultado se crea en `dist/`. El despliegue en GitHub Pages se realiza mediante [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) al enviar cambios a la rama `main`.
+El sitio compilado se genera en `dist/`. Para revisar el resultado localmente, usa `npm run preview`.
 
-## Estructura relevante
+## Cloudflare Pages
 
-- `src/pages/index.astro`: página principal.
-- `src/data/`: textos, preguntas, tipos de invitación y proceso.
-- `src/styles/`: identidad visual, componentes, secciones y diseño adaptable.
-- `src/config/site.ts`: datos de marca, enlaces y configuración SEO.
-- `visual.design`: guía de identidad gráfica del proyecto.
+Conecta el repositorio a Cloudflare Pages y configura:
 
-## Derechos de autor y uso de marca
+- Comando de compilación: `npm run build`.
+- Directorio de salida: `dist`.
+- Versión de Node.js: 22 (indicada también en `.node-version`).
+- `SITE_URL`: origen canónico de producción, por ejemplo `https://grupovalbas.com`.
+- `PUBLIC_BASE_URL`: vacío cuando el sitio se publica en la raíz del dominio. Define un subdirectorio solo si el sitio realmente se sirve desde él.
 
-Copyright © 2026 Blass Business / BlassDesigns. Todos los derechos reservados sobre la identidad y los materiales de la marca, salvo donde se indique expresamente lo contrario.
+El archivo `public/_headers` configura caché prolongada únicamente para los recursos versionados de `/_astro/` y añade `X-Content-Type-Options`. Cloudflare Pages aplica esas reglas a los recursos estáticos; el despliegue de GitHub Pages conserva su flujo existente.
 
-La denominación **Blass Business**, **BlassDesigns**, sus logotipos, identidad visual, textos comerciales, diseños de invitaciones, composiciones, recursos gráficos y contenido de este sitio no pueden copiarse, reproducirse, modificarse, distribuirse ni utilizarse con fines comerciales o publicitarios sin autorización previa y escrita de Blass Business.
+Antes de publicar, comprueba que el dominio canónico, DNS, HTTPS y redirecciones a la versión preferida estén configurados. Verifica la propiedad en Google Search Console y envía `https://grupovalbas.com/sitemap.xml`, sustituyendo el dominio si corresponde. La indexación y los resultados de búsqueda dependen de Google y del estado real del despliegue.
 
-Las invitaciones, piezas gráficas y sitios hechos para clientes se rigen por el alcance y las condiciones acordadas para cada encargo. La cesión de archivos editables, entregables fuente, licencias de uso o derechos adicionales solo procede cuando conste expresamente en ese acuerdo.
+Privacidad y Términos permanecen excluidos del sitemap y marcados `noindex` porque su contenido está identificado como provisional. Revisa y confirma sus textos antes de cambiar esa decisión.
 
-Las fotografías, tipografías, iconos, bibliotecas u otros recursos de terceros conservan las licencias y derechos de sus respectivos titulares. Quien aporte material para un encargo declara contar con los permisos necesarios para su uso.
+## Configuración
 
-## Código del sitio
+- `src/config/business.ts`: datos de marca, contacto y redes sociales.
+- `src/config/site.ts`: valores compartidos de SEO.
+- `astro.config.mjs`: origen, ruta base y sitemap.
+- `src/pages/`: rutas del sitio.
+- `src/styles/`: identidad visual y diseño adaptable.
 
-La base técnica de este repositorio deriva de **SWP Freelancer Portfolio**. El código distribuido en este repositorio se mantiene bajo la licencia [MIT](LICENSE), que aplica únicamente al software y no concede derechos sobre las marcas, logotipos, diseños personalizados ni contenidos de Blass Business / BlassDesigns descritos arriba.
+## Derechos y licencias
 
-Al reutilizar el código, sustituye la identidad de marca y verifica las licencias de cualquier recurso que añadas.
-
-## Contacto técnico
-
-Sitio web desarrollado por [WalterJoelCode](mailto:waltercastil2019@outlook.com).
+La identidad y los contenidos de Grupo ValBas pertenecen a su titular. La base técnica deriva de **SWP Freelancer Portfolio** y conserva su licencia [MIT](LICENSE) para el software. Consulta [CREDITS.md](CREDITS.md) para las licencias de fuentes e iconos.

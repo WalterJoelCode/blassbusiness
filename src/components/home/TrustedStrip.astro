@@ -1,33 +1,130 @@
 ---
-import { clients, clientsLabel } from '~/data/clients';
+const placeholders = Array.from({ length: 8 });
 ---
 
-<section class="wrap trust" id="criterios" aria-label="Nuestros criterios">
-  <div class="trust-in">
-    <p class="trust-lbl">{clientsLabel}</p>
-    <div class="marquee">
-      <div class="marquee-track" id="mtrack">
-        {
-          clients.map((client) => (
-            <span class="plogo">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" set:html={client.shape} />
-              {client.name}
-            </span>
-          ))
-        }
-      </div>
+<section class="trust design-gallery" id="galeria" aria-labelledby="gallery-title">
+  <div class="wrap gallery-heading rev">
+    <div><p class="eyebrow">Galería</p><h2 class="d2" id="gallery-title">Galería de imágenes.</h2></div>
+    <p class="gallery-hint">Desliza para explorar</p>
+    <button type="button" class="sr-only motion-pause gallery-pause" hidden>Pausar galería</button>
+  </div>
+  <div class="design-gallery-window rev" tabindex="0" aria-label="Galería de imágenes en preparación; usa las flechas para desplazarte">
+    <div class="design-gallery-track">
+      {[0, 1].map((copy) => (
+        <div class="design-gallery-group" aria-hidden={copy === 1 ? 'true' : undefined}>
+          {placeholders.map(() => <figure class="design-gallery-card"><div class="design-gallery-image" aria-hidden="true"><span></span></div><figcaption>Cargando recursos</figcaption></figure>)}
+        </div>
+      ))}
     </div>
   </div>
+  <p class="sr-only" role="status">Imágenes en preparación.</p>
 </section>
 
 <script>
-  /* The track is duplicated so the -50% translate loops seamlessly.
-     Doing it here keeps the markup free of duplicated content. */
-  const track = document.getElementById('mtrack');
-  if (track && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const clone = track.cloneNode(true) as HTMLElement;
-    clone.removeAttribute('id');
-    clone.setAttribute('aria-hidden', 'true');
-    while (clone.firstChild) track.appendChild(clone.firstChild);
+  const gallery = document.querySelector<HTMLElement>('.design-gallery-window');
+  const track = gallery?.querySelector<HTMLElement>('.design-gallery-track');
+  const group = track?.querySelector<HTMLElement>('.design-gallery-group');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (gallery && track && group && !reduced.matches) {
+    const view = gallery;
+    const movingTrack = track;
+    const firstGroup = group;
+    let position = 0;
+    let velocity = -18;
+    let targetVelocity = -18;
+    let lastFrame = 0;
+    let dragging = false;
+    let paused = false;
+    const pause = document.querySelector<HTMLButtonElement>('.gallery-pause');
+    let lastX = 0;
+    let lastTime = 0;
+    let groupWidth = firstGroup.offsetWidth;
+    let inView = !('IntersectionObserver' in window);
+    let frame = 0;
+    const onResize = () => { groupWidth = firstGroup.offsetWidth; render(); };
+    const ResizeObserverClass = window.ResizeObserver as typeof ResizeObserver | undefined;
+    if (ResizeObserverClass) new ResizeObserverClass(onResize).observe(firstGroup);
+    else window.addEventListener('resize', onResize);
+
+    view.dataset.interactive = 'true';
+    const render = () => {
+      if (groupWidth > 0) position = ((position % groupWidth) - groupWidth) % groupWidth;
+      movingTrack.style.transform = `translate3d(${position}px, 0, 0)`;
+    };
+    const tick = (time: number) => {
+      frame = 0;
+      if (!inView || document.hidden || reduced.matches || paused) { lastFrame = 0; return; }
+      const dt = lastFrame ? Math.min((time - lastFrame) / 1000, 0.05) : 0;
+      lastFrame = time;
+      if (!dragging) {
+        velocity += (targetVelocity - velocity) * Math.min(dt * 3, 1);
+        position += velocity * dt;
+        render();
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    const resume = () => {
+      if (!frame && inView && !document.hidden && !reduced.matches && !paused) frame = requestAnimationFrame(tick);
+    };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        inView = entries.some((entry) => entry.isIntersecting);
+        if (inView) resume();
+        else { if (frame) cancelAnimationFrame(frame); frame = 0; lastFrame = 0; }
+      }).observe(view);
+    }
+    if (pause) {
+      pause.hidden = false;
+      pause.addEventListener('click', () => {
+        paused = !paused;
+        pause.textContent = paused ? 'Reanudar galería' : 'Pausar galería';
+        if (paused && frame) { cancelAnimationFrame(frame); frame = 0; lastFrame = 0; }
+        else resume();
+      });
+    }
+    document.addEventListener('visibilitychange', resume);
+    reduced.addEventListener('change', resume);
+    resume();
+
+    view.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      dragging = true;
+      lastX = event.clientX;
+      lastTime = event.timeStamp;
+      view.setPointerCapture(event.pointerId);
+      view.classList.add('is-dragging');
+    });
+    view.addEventListener('pointermove', (event) => {
+      if (dragging) {
+        const delta = event.clientX - lastX;
+        const elapsed = Math.max(event.timeStamp - lastTime, 1);
+        position += delta;
+        velocity = Math.max(-100, Math.min(100, delta / elapsed * 1000));
+        lastX = event.clientX;
+        lastTime = event.timeStamp;
+        render();
+      } else if (event.pointerType === 'mouse') {
+        const rect = view.getBoundingClientRect();
+        const direction = (event.clientX - rect.left) / rect.width * 2 - 1;
+        targetVelocity = -direction * 48;
+      }
+    });
+    const release = () => {
+      if (!dragging) return;
+      dragging = false;
+      targetVelocity = Math.abs(velocity) > 8 ? Math.sign(velocity) * 18 : -18;
+      view.classList.remove('is-dragging');
+    };
+    view.addEventListener('pointerup', release);
+    view.addEventListener('pointercancel', release);
+    view.addEventListener('lostpointercapture', release);
+    view.addEventListener('pointerleave', () => { if (!dragging) targetVelocity = -18; });
+    view.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      position += event.key === 'ArrowLeft' ? 100 : -100;
+      render();
+    });
   }
 </script>

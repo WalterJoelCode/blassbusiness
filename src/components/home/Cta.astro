@@ -1,31 +1,24 @@
 ---
-import Icon from '../Icon.astro';
 import Button from '../Button.astro';
 import siteConfig from '~/config/site';
-import { cta } from '~/data/highlights';
 
-interface Props {
-  id?: string;
-}
-
-const { id = 'cta' } = Astro.props;
+interface Props { id?: string; instagram?: string }
+const { id = 'contact', instagram = siteConfig.contact.instagram } = Astro.props;
 ---
 
 <section class="wrap sec-tight" id={id} aria-labelledby="cta-h">
-  <div class="cta rev">
-    <span class="cta-ring a" aria-hidden="true"></span>
-    <span class="cta-ring b" aria-hidden="true"></span>
-
-    <p class="eyebrow">{siteConfig.contact.availability}</p>
-    <h2 class="d2" id="cta-h">{cta.title}</h2>
-    <p>{cta.body}</p>
-
-    <div class="cta-actions">
-      <Button href={siteConfig.contact.whatsapp || '#contact'} variant="ink" icon="phone">{cta.primaryLabel}</Button>
-      <a class="btn btn-outline-ink" href={siteConfig.contact.instagram || '#contact'}>
-        <span>Instagram</span>
-        <i><Icon name="instagram" class="ic-sm" /></i>
-      </a>
+  <div class="cta shared-cta rev">
+    <div class="shared-cta-copy">
+      <h2 class="d2" id="cta-h">¡Para una necesidad, ValBas tiene una respuesta!</h2>
+      <p>Ponte en contacto con nosotros y exploremos las soluciones a tus necesidades, con confianza y seguridad.</p>
+    </div>
+    <div class="shared-cta-contact">
+      <p class="shared-cta-label">Elige cómo contactarnos</p>
+      <div class="cta-actions shared-cta-actions" aria-label="Opciones de contacto">
+      <Button href={siteConfig.contact.whatsapp} variant="ink" icon="phone">WhatsApp</Button>
+      <Button href={instagram} variant="outline-ink" icon="instagram">Instagram</Button>
+      <Button href={`mailto:${siteConfig.contact.email}`} variant="outline-ink" icon="mail">Enviar correo</Button>
+      </div>
     </div>
   </div>
 </section>
