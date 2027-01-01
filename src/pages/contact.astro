@@ -1,12 +1,11 @@
 ---
-import PageLayout from '~/layouts/PageLayout.astro';
-import Button from '~/components/Button.astro';
-import Icon from '~/components/Icon.astro';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Cta from '~/components/home/Cta.astro';
 import siteConfig from '~/config/site';
-import { graph, localBusinessSchema, breadcrumbSchema } from '~/lib/jsonld';
+import { graph, organizationSchema, breadcrumbSchema } from '~/lib/jsonld';
 
 const jsonLd = graph([
-  localBusinessSchema(siteConfig),
+  organizationSchema(siteConfig),
   breadcrumbSchema([
     { name: 'Inicio', url: `${siteConfig.url}/` },
     { name: 'Contacto', url: `${siteConfig.url}/contact/` },
@@ -14,54 +13,12 @@ const jsonLd = graph([
 ]);
 ---
 
-<PageLayout
-  title="Contacto"
-  heading="Cuéntanos tu idea"
-  eyebrow="Contacto"
-  intro="Escríbenos para conversar sobre Design o sobre Grupo Valbas."
-  description="Contacta con Grupo Valbas por WhatsApp, correo o teléfono."
-  crumbs={[{ label: 'Contacto' }]}
-  jsonLd={jsonLd}
->
-  <section class="wrap sec" style="padding-top:0" aria-labelledby="contact-h">
-    <div class="contact-grid">
-      <div class="rev">
-        <h2 class="d3" id="contact-h" style="margin-bottom:24px">Hablemos de tu proyecto</h2>
-        <p class="lead">Cuéntanos qué tienes en mente y te responderemos por el canal que prefieras.</p>
-        <Button href={siteConfig.contact.whatsapp} variant="ink" icon="phone">Escribir por WhatsApp</Button>
-      </div>
-
-      <div class="contact-aside rev rev-d1">
-        <a class="contact-card" href={`mailto:${siteConfig.contact.email}`}>
-          <i><Icon name="mail" /></i>
-          <div>
-            <b>Correo electrónico</b>
-            <span>{siteConfig.contact.email}</span>
-          </div>
-        </a>
-        <a class="contact-card" href={`tel:${siteConfig.contact.phoneHref}`}>
-          <i><Icon name="phone" /></i>
-          <div>
-            <b>Teléfono</b>
-            <span>{siteConfig.contact.phone}</span>
-          </div>
-        </a>
-        <div class="contact-card">
-          <i><Icon name="pin" /></i>
-          <div>
-            <b>Ubicación</b>
-            <span>{siteConfig.contact.location}</span>
-          </div>
-        </div>
-        <div class="contact-card">
-          <i><Icon name="spark" /></i>
-          <div>
-            <b>Sobre nosotros</b>
-            <span>{siteConfig.contact.availability}</span>
-          </div>
-        </div>
-      </div>
+<BaseLayout title="Contacto" description="Contacta con Grupo ValBas para conversar sobre diseño, experiencias y soluciones." jsonLd={jsonLd}>
+  <section class="wrap experience-hero" aria-labelledby="contact-title">
+    <div class="experience-hero-content rev">
+      <h1 class="d1" id="contact-title">Conversemos y hagamos realidad <em>tu idea.</em></h1>
+      <p class="lead">Toda gran idea comienza con una conversación. Cuéntanos qué necesitas y encontremos juntos una propuesta de diseño, experiencias o soluciones que conecte con tus objetivos.</p>
     </div>
   </section>
-
-</PageLayout>
+  <Cta />
+</BaseLayout>

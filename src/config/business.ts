@@ -12,7 +12,9 @@ const contact = {
   /** URL completa de WhatsApp, generada con el teléfono comercial. */
   whatsapp: 'https://wa.me/50581790110',
   /** URL completa del perfil de Instagram. */
-  instagram: 'https://www.instagram.com/valbasdesigns/',
+  instagram: 'https://www.instagram.com/grupovalbas/',
+  /** Perfil específico de ValBas Design. */
+  designInstagram: 'https://www.instagram.com/valbasdesigns/',
   /** URLs opcionales de otras redes. */
   facebook: '',
   linkedin: '',
@@ -27,11 +29,11 @@ const social = [
 ].filter((item) => item.href.trim());
 
 export const business = {
-  name: 'Grupo Valbas',
-  brand: 'Grupo Valbas',
-  role: 'Experiencias digitales para momentos únicos',
+  name: 'Grupo ValBas',
+  brand: 'Grupo ValBas',
+  role: 'Diseño, experiencias y soluciones',
   description:
-    'Grupo Valbas reúne diseño, experiencias y soluciones digitales para momentos únicos.',
+    'Grupo ValBas ofrece diseño, experiencias y soluciones para personas y empresas en Nicaragua.',
   locale: 'es-NI',
   countryCode: 'NI',
   location: 'Nicaragua',

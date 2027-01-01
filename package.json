@@ -21,7 +21,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "sync": "astro sync",
-    "astro": "astro"
+    "astro": "astro",
+    "audit:static": "node scripts/audit-static.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

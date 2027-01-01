@@ -8,13 +8,12 @@ import { hero } from '~/data/highlights';
 
 <section class="wrap hero" aria-labelledby="hero-h">
   <div class="hero-grid">
-    <div class="hero-l rev">
-      <p class="hero-hi">{hero.greeting}</p>
-      <h1 class="d1 hero-name" id="hero-h">
+    <div class="hero-l">
+      <h1 class="d1 hero-name rev" id="hero-h">
         {hero.nameLines.map((line) => <em>{line}</em>)}
       </h1>
-      <p class="hero-copy">{hero.intro}</p>
-      <Button href={siteConfig.contact.whatsapp || '#contact'} variant="lime" class="hero-whatsapp" icon="phone">{hero.ctaLabel}</Button>
+      <p class="hero-copy rev">{hero.intro}</p>
+      <Button href={siteConfig.contact.whatsapp || '#contact'} variant="outline" class="hero-whatsapp rev" icon="phone">{hero.ctaLabel}</Button>
     </div>
 
     <div class="hero-right-stage">

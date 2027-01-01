@@ -22,7 +22,7 @@ function state(href: string) {
     <a class:list={['brand', isDesigns && 'brand-designs']} href={withBase(isDesigns ? '/designs/' : '/')}>
       <img
         class="brand-light"
-        src={withBase(brandLogo.src)}
+        src={withBase(isDesigns ? brandLogo.src : '/images/grupo-valbas-logo-azul.svg')}
         alt={isDesigns ? 'Valbas Design — inicio' : 'Grupo Valbas — inicio'}
         width={brandLogo.width}
         height={brandLogo.height}
@@ -57,7 +57,7 @@ function state(href: string) {
     </nav>
 
     <div class="hdr-actions">
-      <Button href={withBase('/contact/')} variant="ink" class="hdr-cta" icon="phone">Contacto</Button>
+      <Button href={withBase('/contact/')} variant="ink" class="hdr-cta" icon="phone" aria-current={state('/contact/') === 'page' ? 'page' : undefined}>Contacto</Button>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar a modo oscuro" aria-pressed="false">
         <Icon name="moon" />
         <span class="sr-only">Cambiar a modo oscuro</span>
@@ -93,7 +93,9 @@ function state(href: string) {
 
   const setTheme = (theme: 'light' | 'dark', save = true) => {
     root.dataset.theme = theme;
-    if (save) localStorage.setItem('swp-theme', theme);
+    if (save) {
+      try { localStorage.setItem('swp-theme', theme); } catch { /* La preferencia es opcional. */ }
+    }
 
     const dark = theme === 'dark';
     const icon = themeToggle?.querySelector('use');

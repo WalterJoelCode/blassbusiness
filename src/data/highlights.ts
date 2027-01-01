@@ -1,7 +1,6 @@
 /** Textos de las secciones de Valbas. */
 
 export const hero = {
-  greeting: 'Valbas presenta',
   /** Rendered on two lines. */
   nameLines: ['Tu evento.', 'Tu experiencia.'],
   intro:

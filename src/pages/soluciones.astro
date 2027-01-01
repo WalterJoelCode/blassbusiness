@@ -1,12 +1,43 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import LoadingArea from '~/components/LoadingArea.astro';
+import SectionHeading from '~/components/SectionHeading.astro';
+import Cta from '~/components/home/Cta.astro';
+import siteConfig from '~/config/site';
+import { withBase } from '~/lib/utils';
+import { graph, organizationSchema, breadcrumbSchema } from '~/lib/jsonld';
+
+const services = [
+  { title: 'Insumos de cafetería', description: 'Productos para acompañar las necesidades de cafetería de tu organización.', image: '/images/soluciones/insumos-cafeteria.webp', alt: 'Café servido en una taza desde una máquina de espresso' },
+  { title: 'Insumos de limpieza', description: 'Insumos para apoyar el cuidado y la limpieza de tus espacios.', image: '/images/soluciones/insumos-limpieza.webp', alt: 'Productos y accesorios de limpieza en un recipiente' },
+  { title: 'Insumos generales', description: 'Artículos para responder a las necesidades operativas de cada día.', image: '/images/soluciones/insumos-generales.webp', alt: 'Artículos de papelería y materiales de uso general' },
+];
+const jsonLd = graph([
+  organizationSchema(siteConfig),
+  breadcrumbSchema([
+    { name: 'Inicio', url: `${siteConfig.url}/` },
+    { name: 'Soluciones', url: `${siteConfig.url}/soluciones/` },
+  ]),
+]);
 ---
 
-<BaseLayout
-  title="Soluciones"
-  description="Soluciones de Grupo Valbas. Información próximamente."
-  noindex
->
-  <LoadingArea area="Soluciones" />
+<BaseLayout title="Soluciones e insumos para empresas" description="ValBas Soluciones: insumos de cafetería, limpieza y generales para las necesidades de tu organización." jsonLd={jsonLd}>
+  <section class="wrap experience-hero" aria-labelledby="solutions-title">
+    <div class="experience-hero-content">
+      <h1 class="d1 rev rev-top" id="solutions-title">Conectamos necesidades con <em>soluciones.</em></h1>
+      <p class="lead rev rev-top">Ofrecemos soluciones prácticas, creativas y adaptadas a las necesidades de cada cliente. Combinamos estrategia, innovación y compromiso para desarrollar propuestas que simplifican procesos, generan valor y contribuyen al logro de resultados.</p>
+    </div>
+  </section>
+
+  <section class="wrap sec sec-top" aria-labelledby="solutions-services-title">
+    <SectionHeading class="rev" eyebrow="ValBas Soluciones" title="Servicios personalizados" intro="Conectamos las necesidades de tu organización con insumos para sus actividades cotidianas." id="solutions-services-title" />
+    <div class="experience-services-grid">
+      {services.map((service, i) => (
+        <article class:list={['experience-service-card', 'rev', i > 0 && `rev-d${i}`]}>
+          <div class="experience-service-image"><img src={withBase(service.image)} srcset={`${withBase(service.image.replace('.webp', '-640.webp'))} 640w, ${withBase(service.image)} ${1200}w`} sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1320px) calc((100vw - 76px) / 3), 420px" alt={service.alt} width="1200" height="1200" loading="lazy" decoding="async" /></div>
+          <div class="experience-service-copy"><h3>{service.title}</h3><p>{service.description}</p></div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <Cta />
 </BaseLayout>

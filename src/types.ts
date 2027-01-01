@@ -94,6 +94,7 @@ export interface SiteConfig {
     whatsapp: string;
     /** Social profile URLs managed from `src/config/business.ts`. */
     instagram: string;
+    designInstagram: string;
     facebook: string;
     linkedin: string;
     tiktok: string;

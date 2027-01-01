@@ -3,20 +3,21 @@ import BaseLayout from '~/layouts/BaseLayout.astro';
 import Button from '~/components/Button.astro';
 import TrustedStrip from '~/components/home/TrustedStrip.astro';
 import HeroStack from '~/components/home/HeroStack.astro';
+import Cta from '~/components/home/Cta.astro';
 import siteConfig from '~/config/site';
 import { withBase } from '~/lib/utils';
 import { graph, organizationSchema, websiteSchema } from '~/lib/jsonld';
 
 const areas = [
-  { label: 'ValBas Designs', description: 'Transformamos ideas en diseños que conectan.', href: '/about/#designs' },
-  { label: 'ValBas Experiencias', description: 'Creamos momentos que brillan.', href: '/about/#experiencias' },
-  { label: 'ValBas Soluciones', description: 'Conectamos necesidades con soluciones.', href: '/about/#soluciones' },
+  { label: 'ValBas Designs', description: 'Transformamos ideas en diseños que conectan.', href: '/about/#designs', image: '/images/welcome/afterinvitation.webp', size: 800 },
+  { label: 'ValBas Experiencias', description: 'Creamos momentos que brillan.', href: '/about/#experiencias', image: '/images/experiencias/eventos-corporativos.webp', size: 1200, smallImage: '/images/experiencias/eventos-corporativos-640.webp' },
+  { label: 'ValBas Soluciones', description: 'Conectamos necesidades con soluciones.', href: '/about/#soluciones', image: '/images/soluciones/insumos-cafeteria.webp', size: 1200, smallImage: '/images/soluciones/insumos-cafeteria-640.webp' },
 ];
 
 const jsonLd = graph([organizationSchema(siteConfig), websiteSchema(siteConfig)]);
 ---
 
-<BaseLayout title="Grupo Valbas | Diseño, experiencias y soluciones" description={siteConfig.description} jsonLd={jsonLd}>
+<BaseLayout title="Diseño, experiencias y soluciones en Nicaragua" description={siteConfig.description} jsonLd={jsonLd}>
   <section class="wrap sec brand-home-hero" aria-labelledby="brand-home-title">
     <div class="home-hero-copy">
       <h1 class="d1 rev" id="brand-home-title">Creamos experiencias,<br /><em>conectamos soluciones.</em></h1>
@@ -39,10 +40,10 @@ const jsonLd = graph([organizationSchema(siteConfig), websiteSchema(siteConfig)]
         <button type="button" data-area-direction="1" aria-label="Área siguiente"><span aria-hidden="true">&#8594;</span></button>
       </div>
     </div>
-    <div class="brand-areas-grid" id="areas-carousel" tabindex="0" role="region" aria-label="Áreas de Grupo ValBas; desplaza horizontalmente para explorar">
+    <div class="brand-areas-grid rev" id="areas-carousel" tabindex="0" role="region" aria-label="Áreas de Grupo ValBas; desplaza horizontalmente para explorar">
       {areas.map((area) => (
         <a class="brand-area-card" href={withBase(area.href)}>
-          <span class="area-skeleton" aria-hidden="true"></span>
+          <img class="area-card-image" src={withBase(area.image)} srcset={area.smallImage ? `${withBase(area.smallImage)} 640w, ${withBase(area.image)} ${area.size}w` : undefined} sizes="(max-width: 560px) 78vw, (max-width: 900px) 50vw, 33vw" alt="" width={area.size} height={area.size} loading="lazy" decoding="async" />
           <span class="area-card-copy">
             <strong>{area.label}</strong>
             <span class="brand-area-description">{area.description}</span>
@@ -53,14 +54,8 @@ const jsonLd = graph([organizationSchema(siteConfig), websiteSchema(siteConfig)]
     </div>
   </section>
 
-  <section class="wrap sec-tight" aria-labelledby="brand-contact-title">
-    <div class="cta rev brand-contact">
-      <p class="eyebrow">Conversemos</p>
-      <h2 class="d2" id="brand-contact-title">Cuéntanos qué tienes en mente.</h2>
-      <p>Estamos listos para escuchar tu idea.</p>
-      <Button href={withBase('/contact/')} variant="ink" icon="phone">Contacto</Button>
-    </div>
-  </section>
+  <Cta />
+
 </BaseLayout>
 
 <script>

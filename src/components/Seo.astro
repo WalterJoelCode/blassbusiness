@@ -50,7 +50,7 @@ const resolvedImageType = imageType ?? (socialCard.toLowerCase().endsWith('.webp
 
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={href} />
+{!Astro.url.pathname.replace(/\/$/, '').endsWith('/404') && <link rel="canonical" href={href} />}
 {noindex && <meta name="robots" content="noindex, follow" />}
 
 <meta property="og:type" content={type} />

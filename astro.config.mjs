@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { copyFile } from 'node:fs/promises';
 
 /**
  * The canonical origin of the deployed site.
@@ -24,7 +25,7 @@ const site = base && configuredSite.pathname.replace(/\/$/, '') === base.replace
   : configuredSite.href;
 // Legal and error pages should not appear in the sitemap. All other generated
 // routes are public pages and are kept in sync with their canonical URLs.
-const excludedSitemapRoutes = /\/(?:404|privacy|terms|experiencias|soluciones)(?:\/|$)/;
+const excludedSitemapRoutes = /\/(?:404|privacy|terms)(?:\/|$)/;
 
 export default defineConfig({
   site,
@@ -44,6 +45,14 @@ export default defineConfig({
     sitemap({
       filter: (page) => !excludedSitemapRoutes.test(new URL(page).pathname),
     }),
+    {
+      name: 'sitemap-xml-alias',
+      hooks: {
+        'astro:build:done': async ({ dir }) => {
+          await copyFile(new URL('sitemap-index.xml', dir), new URL('sitemap.xml', dir));
+        },
+      },
+    },
   ],
 
   prefetch: {

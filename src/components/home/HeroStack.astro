@@ -1,22 +1,27 @@
 ---
-const slides = [1, 2, 3];
+import { withBase } from '~/lib/utils';
+const slides = [
+  { image: '/images/inicio/valbas-invitaciones.webp', alt: 'Persona sonriendo mientras usa su teléfono', width: 750, height: 1000 },
+  { image: '/images/inicio/valbas-eventos.webp', alt: 'Salón preparado para un evento', width: 936, height: 1248 },
+  { image: '/images/inicio/valbas-experiencias.webp', alt: 'Servicio de alimentos y bebidas durante un evento', width: 999, height: 1332 },
+];
 ---
 
 <div class="hero-stack rev rev-d1" role="region" aria-roledescription="carrusel" aria-label="Galería destacada">
   <div class="hero-stack-stage" role="region" aria-label="Imágenes destacadas; desplaza horizontalmente para explorar">
-    {slides.map((_, index) => (
-      <div class="hero-stack-slide" aria-hidden="true" data-slot={index === 0 ? 'front' : index === 1 ? 'right' : 'left'}>
-        <div class="hero-stack-placeholder"></div>
+    {slides.map((slide, index) => (
+      <div class="hero-stack-slide" data-slot={index === 0 ? 'front' : index === 1 ? 'right' : 'left'}>
+        <img src={withBase(slide.image)} alt={slide.alt} width={slide.width} height={slide.height} decoding="async" loading={index === 0 ? "eager" : "lazy"} fetchpriority={index === 0 ? "high" : "auto"} />
       </div>
     ))}
     <div class="hero-stack-base"></div>
   </div>
+  <button type="button" class="sr-only motion-pause hero-stack-pause" hidden>Pausar carrusel destacado</button>
   <div class="hero-stack-controls" hidden>
     <button type="button" class="hero-stack-button" data-direction="-1" aria-label="Imagen anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg></button>
     <span class="hero-stack-count" aria-live="polite" aria-atomic="true">1 / 3</span>
     <button type="button" class="hero-stack-button" data-direction="1" aria-label="Imagen siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6" /></svg></button>
   </div>
-  <span class="sr-only">Imágenes en preparación.</span>
 </div>
 
 <script>
@@ -26,6 +31,8 @@ const slides = [1, 2, 3];
     const slides = Array.from(carousel.querySelectorAll<HTMLElement>('.hero-stack-slide'));
     const controls = carousel.querySelector<HTMLElement>('.hero-stack-controls');
     const count = carousel.querySelector<HTMLElement>('.hero-stack-count');
+    const pause = carousel.querySelector<HTMLButtonElement>('.hero-stack-pause');
+    let paused = false;
     let active = 0;
     let startX = 0;
     let startY = 0;
@@ -44,7 +51,7 @@ const slides = [1, 2, 3];
     smallScreen.addEventListener('change', syncMode);
     const interact = () => { interactedAt = performance.now(); };
     window.setInterval(() => {
-      if (smallScreen.matches || reduceMotion.matches || document.hidden || hovering || touching || carousel.contains(document.activeElement) || performance.now() - interactedAt < 5000) return;
+      if (paused || smallScreen.matches || reduceMotion.matches || document.hidden || hovering || touching || carousel.contains(document.activeElement) || performance.now() - interactedAt < 5000) return;
       if (count) count.setAttribute('aria-live', 'off');
       move(1);
     }, 5000);
@@ -61,10 +68,37 @@ const slides = [1, 2, 3];
       if (count) count.textContent = `${active + 1} / ${slides.length}`;
     };
     if (controls) controls.hidden = false;
+    if (pause) {
+      pause.hidden = false;
+      pause.addEventListener('click', () => {
+        paused = !paused;
+        pause.textContent = paused ? 'Reanudar carrusel destacado' : 'Pausar carrusel destacado';
+        interact();
+      });
+    }
     controls?.addEventListener('click', (event) => {
       const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-direction]');
       if (button) { interact(); if (count) count.setAttribute('aria-live', 'polite'); move(Number(button.dataset.direction)); }
     });
+    let mouseStart: number | null = null;
+    stage?.addEventListener('pointerdown', (event) => {
+      if (smallScreen.matches || event.pointerType !== 'mouse' || event.button !== 0) return;
+      mouseStart = event.clientX;
+      touching = true;
+      interact();
+      stage.setPointerCapture(event.pointerId);
+      stage.classList.add('is-dragging');
+    });
+    stage?.addEventListener('pointerup', (event) => {
+      if (mouseStart === null || event.pointerType !== 'mouse') return;
+      const dx = event.clientX - mouseStart;
+      mouseStart = null;
+      touching = false;
+      interact();
+      stage.classList.remove('is-dragging');
+      if (Math.abs(dx) > 35) { if (count) count.setAttribute('aria-live', 'polite'); move(dx < 0 ? 1 : -1); }
+    });
+    stage?.addEventListener('pointercancel', () => { mouseStart = null; touching = false; stage.classList.remove('is-dragging'); });
     stage?.addEventListener('touchstart', (event) => {
       if (smallScreen.matches) return;
       touching = true;

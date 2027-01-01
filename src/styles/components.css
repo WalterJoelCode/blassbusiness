@@ -173,14 +173,36 @@
 html[data-theme='dark'] .btn-ink,
 html[data-theme='dark'] .totop { background: var(--swp-dark); }
 
-/* Entrada sutil desde arriba para el contenido principal de los hooks. */
+/* El texto principal entra desde arriba; el resto aparece desde abajo. */
 @media (prefers-reduced-motion: no-preference) {
-  html.js .hero-l.rev,
-  html.js .brand-home-hero > .rev:first-child,
+  html.js .brand-home-hero .home-hero-copy > h1.rev,
+  html.js .brand-home-hero .home-hero-copy > p.rev,
+  html.js .hero-l > h1.rev,
+  html.js .hero-l > p.rev,
+  html.js .experience-hero-content.rev,
   html.js .about-page-hero > .rev:first-child,
-  html.js .phero-in.rev { transform: translateY(-12px); }
-  html.js .hero-l.rev.in,
-  html.js .brand-home-hero > .rev:first-child.in,
+  html.js .general-faq-section .eyebrow.rev,
+  html.js .general-faq-section h1.rev,
+  html.js .phero-in.rev,
+  html.js .nf.rev { transform: translateY(-16px); transition-delay: 0s; }
+  html.js .brand-home-hero .home-hero-copy > h1.rev.in,
+  html.js .brand-home-hero .home-hero-copy > p.rev.in,
+  html.js .hero-l > h1.rev.in,
+  html.js .hero-l > p.rev.in,
+  html.js .experience-hero-content.rev.in,
   html.js .about-page-hero > .rev:first-child.in,
-  html.js .phero-in.rev.in { transform: none; }
+  html.js .general-faq-section .eyebrow.rev.in,
+  html.js .general-faq-section h1.rev.in,
+  html.js .phero-in.rev.in,
+  html.js .nf.rev.in { transform: none; }
 }
+
+/* Dirección explícita para los títulos y párrafos de Experiencias y Soluciones. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .rev.rev-top:not(.in) { transform: translateY(-16px); }
+  html.js .rev.rev-top.in { transform: translateY(0); }
+}
+
+/* Control disponible al navegar con teclado, sin ocupar espacio en reposo. */
+.motion-pause:focus-visible { position: absolute; z-index: 10; top: 8px; right: 8px; width: auto; height: auto; margin: 0; padding: 10px 14px; overflow: visible; clip: auto; clip-path: none; white-space: normal; border: 2px solid var(--swp-ink); border-radius: var(--r-pill); background: var(--swp-shell); color: var(--swp-ink); }
+@media (max-width: 900px) { .hero-stack-pause { display: none; } }

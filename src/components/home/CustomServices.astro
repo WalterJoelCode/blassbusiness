@@ -1,0 +1,21 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+
+const services = [
+  { title: 'Tarjetas digitales personalizadas', description: 'Tarjetas digitales creadas a tu medida para compartir mensajes y ocasiones especiales.' },
+  { title: 'Diseño gráfico creativo', description: 'Piezas visuales que dan forma a tus ideas y comunican con personalidad.' },
+  { title: 'Diseño de páginas web', description: 'Sitios web personalizados para presentar tu proyecto y conectar con tu público.' },
+];
+---
+
+<section class="wrap sec sec-top custom-services" aria-labelledby="custom-services-title">
+  <SectionHeading class="rev" eyebrow="A tu medida" title="Servicios personalizados" intro="Creamos soluciones visuales y digitales adaptadas a tus ideas, proyectos y momentos especiales." id="custom-services-title" />
+  <div class="custom-services-grid">
+    {services.map((service, i) => (
+      <article class:list={['custom-service-card', 'rev', i > 0 && `rev-d${i}`]}>
+        <h3>{service.title}</h3>
+        <p>{service.description}</p>
+      </article>
+    ))}
+  </div>
+</section>

@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '~/layouts/BaseLayout.astro';
-import Button from '~/components/Button.astro';
 import siteConfig from '~/config/site';
 import { withBase } from '~/lib/utils';
 import { graph, organizationSchema, breadcrumbSchema } from '~/lib/jsonld';
@@ -23,7 +22,7 @@ const jsonLd = graph([
 ---
 
 <BaseLayout
-  title="Quienes somos | Grupo ValBas"
+  title="Quiénes somos"
   description="Conoce el propósito, los valores y la forma de trabajar de Grupo ValBas."
   jsonLd={jsonLd}
 >
@@ -52,7 +51,7 @@ const jsonLd = graph([
     </div>
   </section>
 
-  <section class="trust values-strip" aria-label="Nuestros valores: Innovación, Compromiso, Confianza, Excelencia y Cercanía">
+  <section class="trust values-strip rev" aria-label="Nuestros valores: Innovación, Compromiso, Confianza, Excelencia y Cercanía">
     <div class="values-marquee">
       <div class="values-track">
         {[0, 1].map((copy) => (
@@ -85,22 +84,14 @@ const jsonLd = graph([
       </div>
     </div>
   </section>
-  <section class="wrap sec about-page-section" aria-labelledby="about-areas-title">
+  <section class="wrap sec about-page-section rev" aria-labelledby="about-areas-title">
     <p class="eyebrow">Nuestras áreas</p>
     <h2 class="d2 about-areas-title" id="about-areas-title">Conoce nuestras áreas</h2>
     <div class="about-areas-list">
       <article id="designs" class="about-area-block"><h3>ValBas Designs</h3><p>Transformamos ideas en diseños que conectan mediante soluciones de comunicación digital.</p><a href={withBase('/designs/')}>Conoce Design <span aria-hidden="true">↗</span></a></article>
-      <article id="experiencias" class="about-area-block"><h3>ValBas Experiencias</h3><p>Creamos momentos que brillan a través de experiencias y eventos.</p></article>
-      <article id="soluciones" class="about-area-block"><h3>ValBas Soluciones</h3><p>Conectamos necesidades con soluciones y abastecimiento de insumos operativos.</p></article>
+      <article id="experiencias" class="about-area-block"><h3>ValBas Experiencias</h3><p>Creamos momentos que brillan a través de experiencias y eventos.</p><a href={withBase('/experiencias/')}>Conoce Experiencias <span aria-hidden="true">↗</span></a></article>
+      <article id="soluciones" class="about-area-block"><h3>ValBas Soluciones</h3><p>Conectamos necesidades con soluciones y abastecimiento de insumos operativos.</p><a href={withBase('/soluciones/')}>Conoce Soluciones <span aria-hidden="true">↗</span></a></article>
     </div>
   </section>
-  <section class="wrap sec-tight about-page-section" aria-labelledby="about-contact-title">
-    <div class="cta rev brand-contact about-contact-compact">
-      <div>
-        <p class="eyebrow">Contacto</p>
-        <h2 class="d2" id="about-contact-title">Hablemos de tu idea.</h2>
-      </div>
-      <Button href={withBase('/contact/')} variant="ink" icon="phone">Escríbenos</Button>
-    </div>
-  </section>
+
 </BaseLayout>

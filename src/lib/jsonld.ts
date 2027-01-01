@@ -85,5 +85,5 @@ export function faqPageSchema(items: { question: string; answer: string }[]): Js
 
 /** Wraps one or more schema objects in a single `@graph` document. */
 export function graph(nodes: Json[]): string {
-  return JSON.stringify({ '@context': 'https://schema.org', '@graph': nodes });
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': nodes }).replace(/</g, '\\u003c');
 }

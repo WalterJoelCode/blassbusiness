@@ -4,7 +4,7 @@ import type { FaqItem } from '~/types';
 export const generalFaq: FaqItem[] = [
   {
     question: '¿Qué es Grupo ValBas y cuál es su enfoque principal?',
-    answer: 'Somos una organización dedicada la comunicación digital, montaje de experiencias y gestiones de soluciones adecuadas a las necesidades de nuestros clientes, ayudando tanto a empresas como a personas a crear momentos memorables y optimizar sus operaciones.',
+    answer: 'Somos una organización dedicada a la comunicación digital, montaje de experiencias y gestiones de soluciones adecuadas a las necesidades de nuestros clientes, ayudando tanto a empresas como a personas a crear momentos memorables y optimizar sus operaciones.',
   },
   {
     question: '¿Cuáles son las áreas o líneas de negocio que ofrece Grupo ValBas?',
@@ -12,7 +12,7 @@ export const generalFaq: FaqItem[] = [
   },
   {
     question: '¿Qué servicios puedo contratar en ValBas Designs?',
-    answer: 'En esta área transformamos tus ideas en propuestas visualmente atractivas y funcionales. Ofrecemos todo tipo de soluciones comunicación digital, montaje de experiencias y gestiones de insumos, adaptándonos a tus necesidades.',
+    answer: 'En esta área transformamos tus ideas en propuestas visualmente atractivas y funcionales. Ofrecemos todo tipo de soluciones de comunicación digital, montaje de experiencias y gestiones de insumos, adaptándonos a tus necesidades.',
   },
   {
     question: '¿Cómo me ayuda ValBas Experiencias a organizar un evento?',

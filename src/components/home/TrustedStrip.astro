@@ -3,15 +3,16 @@ const placeholders = Array.from({ length: 8 });
 ---
 
 <section class="trust design-gallery" id="galeria" aria-labelledby="gallery-title">
-  <div class="wrap gallery-heading">
+  <div class="wrap gallery-heading rev">
     <div><p class="eyebrow">Galería</p><h2 class="d2" id="gallery-title">Galería de imágenes.</h2></div>
     <p class="gallery-hint">Desliza para explorar</p>
+    <button type="button" class="sr-only motion-pause gallery-pause" hidden>Pausar galería</button>
   </div>
-  <div class="design-gallery-window" tabindex="0" aria-label="Galería de imágenes en preparación; usa las flechas para desplazarte">
+  <div class="design-gallery-window rev" tabindex="0" aria-label="Galería de imágenes en preparación; usa las flechas para desplazarte">
     <div class="design-gallery-track">
       {[0, 1].map((copy) => (
         <div class="design-gallery-group" aria-hidden={copy === 1 ? 'true' : undefined}>
-          {placeholders.map(() => <figure class="design-gallery-card"><div class="design-gallery-image" aria-hidden="true"><span></span></div><figcaption>Lorem ipsum</figcaption></figure>)}
+          {placeholders.map(() => <figure class="design-gallery-card"><div class="design-gallery-image" aria-hidden="true"><span></span></div><figcaption>Cargando recursos</figcaption></figure>)}
         </div>
       ))}
     </div>
@@ -34,16 +35,26 @@ const placeholders = Array.from({ length: 8 });
     let targetVelocity = -18;
     let lastFrame = 0;
     let dragging = false;
+    let paused = false;
+    const pause = document.querySelector<HTMLButtonElement>('.gallery-pause');
     let lastX = 0;
     let lastTime = 0;
+    let groupWidth = firstGroup.offsetWidth;
+    let inView = !('IntersectionObserver' in window);
+    let frame = 0;
+    const onResize = () => { groupWidth = firstGroup.offsetWidth; render(); };
+    const ResizeObserverClass = window.ResizeObserver as typeof ResizeObserver | undefined;
+    if (ResizeObserverClass) new ResizeObserverClass(onResize).observe(firstGroup);
+    else window.addEventListener('resize', onResize);
 
     view.dataset.interactive = 'true';
     const render = () => {
-      const width = firstGroup.getBoundingClientRect().width;
-      if (width > 0) position = ((position % width) - width) % width;
+      if (groupWidth > 0) position = ((position % groupWidth) - groupWidth) % groupWidth;
       movingTrack.style.transform = `translate3d(${position}px, 0, 0)`;
     };
     const tick = (time: number) => {
+      frame = 0;
+      if (!inView || document.hidden || reduced.matches || paused) { lastFrame = 0; return; }
       const dt = lastFrame ? Math.min((time - lastFrame) / 1000, 0.05) : 0;
       lastFrame = time;
       if (!dragging) {
@@ -51,9 +62,30 @@ const placeholders = Array.from({ length: 8 });
         position += velocity * dt;
         render();
       }
-      requestAnimationFrame(tick);
+      frame = requestAnimationFrame(tick);
     };
-    requestAnimationFrame(tick);
+    const resume = () => {
+      if (!frame && inView && !document.hidden && !reduced.matches && !paused) frame = requestAnimationFrame(tick);
+    };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        inView = entries.some((entry) => entry.isIntersecting);
+        if (inView) resume();
+        else { if (frame) cancelAnimationFrame(frame); frame = 0; lastFrame = 0; }
+      }).observe(view);
+    }
+    if (pause) {
+      pause.hidden = false;
+      pause.addEventListener('click', () => {
+        paused = !paused;
+        pause.textContent = paused ? 'Reanudar galería' : 'Pausar galería';
+        if (paused && frame) { cancelAnimationFrame(frame); frame = 0; lastFrame = 0; }
+        else resume();
+      });
+    }
+    document.addEventListener('visibilitychange', resume);
+    reduced.addEventListener('change', resume);
+    resume();
 
     view.addEventListener('pointerdown', (event) => {
       if (event.pointerType === 'mouse' && event.button !== 0) return;
